@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HexaPhoto</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="description" content="HexaPhoto, a layered image editor that runs in your browser. Images never leave your device.">
+<meta name="theme-color" content="#262628">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+html, body { margin: 0; height: 100%; overflow: hidden; background: #1b1b1d; color: #e4e4e7; font: 16px/1.5 system-ui, sans-serif; overscroll-behavior: none }
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; outline: none }
+#load { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px; padding: 24px; text-align: center }
+#load img { width: 72px }
+progress { width: 220px; accent-color: #38BDF8 }
+</style>
+</head>
+<body>
+<canvas id="app"></canvas>
+<div id="load"><img src="icon.png" alt=""><div id="msg" role="status">Loading HexaPhoto…</div><progress id="bar" max="1"></progress></div>
+<script>
+function missing(e) { document.getElementById('bar')?.remove(); document.getElementById('msg').textContent = `HexaPhoto could not start: ${e.getAttribute('src')} is missing. If you opened this from a zip file, extract the whole folder first.`; }
+</script>
+<script src="hexaphoto_web.js" onerror="missing(this)"></script>
+<script src="app.js" onerror="missing(this)"></script>
+</body>
+</html>

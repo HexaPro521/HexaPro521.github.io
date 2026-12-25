@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>HexaMusic</title>
+<meta name="description" content="A multitrack music editor that runs in your browser">
+<meta name="theme-color" content="#262628">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+  html, body { margin: 0; height: 100%; background: #1b1b1d; color: #e4e4e7; font: 16px/1.5 system-ui, sans-serif; overflow: hidden; overscroll-behavior: none; }
+  #app { position: fixed; display: block; touch-action: none; outline: none; -webkit-user-select: none; user-select: none;
+    left: env(safe-area-inset-left); top: env(safe-area-inset-top);
+    width: calc(100% - env(safe-area-inset-left) - env(safe-area-inset-right));
+    height: calc(100% - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
+  #note { position: fixed; inset: 0; display: grid; place-content: center; text-align: center; padding: 24px; pointer-events: none; }
+  #note img { width: 72px; margin: 0 auto 12px; }
+</style>
+</head>
+<body>
+<canvas id="app"></canvas>
+<div id="note"><img src="icon-192.png" alt=""><div id="text">Loading HexaMusic&hellip;</div></div>
+<script src="hexa.js"></script>
+<script type="module">
+  const note = document.getElementById('note'), text = document.getElementById('text');
+  try {
+    await hexa.start(async () => {
+      const m = await import('./hexamusic.js');
+      await m.default();
+      return m;
+    });
+    note.remove();
+  } catch (e) {
+    console.error(e);
+    // Some browsers offer WebGPU but cannot use it. Once more with WebGL.
+    if (!location.search.includes('webgl')) location.replace('?webgl');
+    text.textContent = `HexaMusic could not start: ${e?.message ?? e}. It needs a current browser with WebAssembly and WebGL.`;
+  }
+  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js');
+</script>
+<noscript>HexaMusic needs JavaScript.</noscript>
+</body>
+</html>
