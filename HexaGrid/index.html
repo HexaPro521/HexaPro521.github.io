@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
 <title>HexaGrid</title>
 <meta name="description" content="A spreadsheet editor in your browser. Opens and saves Excel and CSV files, which stay on your computer.">
 <link rel="icon" href="icon.png">
@@ -15,6 +15,14 @@
   #note { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 12px; padding: 24px; text-align: center }
   #note[hidden] { display: none }
 </style>
+<!-- phone -->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-maskable.png">
+<meta name="theme-color" content="#262628">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<script src="pwa.js" defer></script>
+<!-- /phone -->
 </head>
 <body>
 <canvas id="app"></canvas>
