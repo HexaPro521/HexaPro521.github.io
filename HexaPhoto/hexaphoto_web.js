@@ -146,7 +146,7 @@ let wasm_bindgen = (function(exports) {
             __wbg_attachShader_817dcec9e79fd18f: function(arg0, arg1, arg2) {
                 arg0.attachShader(arg1, arg2);
             },
-            __wbg_autosave_868ad89772d888eb: function(arg0, arg1, arg2) {
+            __wbg_autosave_171f33133904ef98: function(arg0, arg1, arg2) {
                 let v0;
                 if (arg1 !== 0) {
                     v0 = getArrayU8FromWasm0(arg1, arg2).slice();
@@ -213,7 +213,7 @@ let wasm_bindgen = (function(exports) {
                 const ret = arg0.call(arg1, arg2);
                 return ret;
             }, arguments); },
-            __wbg_calm_78aa83cc31d413ca: function() {
+            __wbg_calm_5b3bbea7a10050c1: function() {
                 const ret = hexa.calm();
                 return ret;
             },
@@ -891,7 +891,7 @@ let wasm_bindgen = (function(exports) {
             __wbg_linkProgram_dee7cda98bacb12f: function(arg0, arg1) {
                 arg0.linkProgram(arg1);
             },
-            __wbg_loadPrefs_8ce93f958e1b6d3f: function(arg0) {
+            __wbg_loadPrefs_f97f52a47344497c: function(arg0) {
                 const ret = hexa.loadPrefs();
                 var ptr1 = isLikeNone(ret) ? 0 : passArray8ToWasm0(ret, wasm.__wbindgen_malloc);
                 var len1 = WASM_VECTOR_LEN;
@@ -1041,7 +1041,7 @@ let wasm_bindgen = (function(exports) {
                 const ret = arg0.performance;
                 return ret;
             },
-            __wbg_pick_0b56d51b541a4e63: function(arg0, arg1, arg2) {
+            __wbg_pick_6f6d97474c99f417: function(arg0, arg1, arg2) {
                 hexa.pick(arg0 >>> 0, getStringFromWasm0(arg1, arg2));
             },
             __wbg_pixelStorei_43dc7945a0d4d49c: function(arg0, arg1, arg2) {
@@ -1118,7 +1118,7 @@ let wasm_bindgen = (function(exports) {
                 const ret = arg0.right;
                 return ret;
             },
-            __wbg_save_1e14e6c21168fbe3: function(arg0, arg1, arg2, arg3, arg4, arg5) {
+            __wbg_save_f470971965da71c4: function(arg0, arg1, arg2, arg3, arg4, arg5) {
                 hexa.save(getStringFromWasm0(arg0, arg1), getStringFromWasm0(arg2, arg3), getArrayU8FromWasm0(arg4, arg5));
             },
             __wbg_scissor_17956d9d23dfe025: function(arg0, arg1, arg2, arg3, arg4) {
@@ -1239,7 +1239,7 @@ let wasm_bindgen = (function(exports) {
             __wbg_stopPropagation_e4181c041abda4c3: function(arg0) {
                 arg0.stopPropagation();
             },
-            __wbg_storePrefs_ff6137b40b07596c: function(arg0, arg1) {
+            __wbg_storePrefs_14f708c65ebfb5da: function(arg0, arg1) {
                 hexa.storePrefs(getArrayU8FromWasm0(arg0, arg1));
             },
             __wbg_style_f499e599ac70277f: function(arg0) {
@@ -1285,7 +1285,7 @@ let wasm_bindgen = (function(exports) {
                 const ret = arg0.then(arg1);
                 return ret;
             },
-            __wbg_title_eb72dca84390c37f: function(arg0, arg1, arg2) {
+            __wbg_title_6925648fb866a9fb: function(arg0, arg1, arg2) {
                 hexa.title(getStringFromWasm0(arg0, arg1), arg2 !== 0);
             },
             __wbg_top_2d45cda4e060d8bf: function(arg0) {
@@ -1372,7 +1372,7 @@ let wasm_bindgen = (function(exports) {
                 return ret;
             },
             __wbindgen_generic_0000000000000001: function(arg0, arg1) {
-                // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [Externref], shim_idx: 1960, ret: Result(Unit), inner_ret: Some(Result(Unit)) }, mutable: true }) -> Externref`.
+                // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [Externref], shim_idx: 1985, ret: Result(Unit), inner_ret: Some(Result(Unit)) }, mutable: true }) -> Externref`.
                 const ret = makeMutClosure(arg0, arg1, wasm_bindgen_5f6220f8d82ce613___convert__closures_____invoke___wasm_bindgen_5f6220f8d82ce613___JsValue__core_37ee0ce0c4cd57d5___result__Result_____wasm_bindgen_5f6220f8d82ce613___JsError___true_);
                 return ret;
             },
