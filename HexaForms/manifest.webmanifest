@@ -1,0 +1,29 @@
+{
+    "name":  "HexaForms",
+    "short_name":  "HexaForms",
+    "description":  "Make forms and quizzes, collect the answers and see what they say. Everything stays on your device.",
+    "id":  "./",
+    "start_url":  "./",
+    "scope":  "./",
+    "display":  "standalone",
+    "background_color":  "#1b1b1d",
+    "theme_color":  "#262628",
+    "icons":  [
+                  {
+                      "type":  "image/png",
+                      "sizes":  "192x192",
+                      "src":  "icon-192.png"
+                  },
+                  {
+                      "type":  "image/png",
+                      "sizes":  "512x512",
+                      "src":  "icon-512.png"
+                  },
+                  {
+                      "purpose":  "maskable",
+                      "type":  "image/png",
+                      "sizes":  "512x512",
+                      "src":  "icon-maskable.png"
+                  }
+              ]
+}

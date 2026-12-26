@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<title>HexaForms</title>
+<meta name="description" content="Make forms and quizzes, collect the answers and see what they say. Everything stays on your device.">
+<link rel="icon" href="icon.png">
+<link rel="modulepreload" href="hexaforms.js">
+<link rel="preload" href="hexaforms_bg.wasm" as="fetch" type="application/wasm" crossorigin>
+<style>
+  :root { color-scheme: light dark }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #1b1b1d; color: #e4e4e7; font: 16px system-ui, sans-serif }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; outline: none }
+  #note { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 12px; padding: 24px; text-align: center }
+  #note[hidden] { display: none }
+</style>
+<!-- phone -->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-maskable.png">
+<meta name="theme-color" content="#262628">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<script src="pwa.js" defer></script>
+<!-- /phone -->
+</head>
+<body>
+<canvas id="app"></canvas>
+<div id="note" role="status"><img src="icon.png" alt="" width="72" height="72"><span id="text">Loading HexaForms…</span></div>
+<noscript>HexaForms needs JavaScript.</noscript>
+<script type="module">
+  const note = document.getElementById("note"), text = document.getElementById("text");
+  window.hexaformsReady = () => { note.hidden = true };
+  window.hexaformsFailed = (why) => {
+    note.hidden = false;
+    document.getElementById("app").remove();
+    text.textContent = why;
+  };
+  try {
+    const { default: init } = await import("./hexaforms.js");
+    await init({ module_or_path: "hexaforms_bg.wasm" });
+  } catch (e) {
+    console.error(e);
+    window.hexaformsFailed("HexaForms could not start. Use a current version of Chrome, Edge, Firefox or Safari.");
+  }
+</script>
+</body>
+</html>
