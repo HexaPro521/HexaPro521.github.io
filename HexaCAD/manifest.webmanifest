@@ -1,0 +1,29 @@
+{
+    "name":  "HexaCAD",
+    "short_name":  "HexaCAD",
+    "description":  "3D modelling in your browser. Exports STL, 3MF and OBJ for 3D printing. Your files stay on your computer.",
+    "id":  "./",
+    "start_url":  "./",
+    "scope":  "./",
+    "display":  "standalone",
+    "background_color":  "#1b1b1d",
+    "theme_color":  "#262628",
+    "icons":  [
+                  {
+                      "type":  "image/png",
+                      "sizes":  "192x192",
+                      "src":  "icon-192.png"
+                  },
+                  {
+                      "type":  "image/png",
+                      "sizes":  "512x512",
+                      "src":  "icon-512.png"
+                  },
+                  {
+                      "purpose":  "maskable",
+                      "type":  "image/png",
+                      "sizes":  "512x512",
+                      "src":  "icon-maskable.png"
+                  }
+              ]
+}
