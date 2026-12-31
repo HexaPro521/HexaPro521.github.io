@@ -1,5 +1,5 @@
 // Keeps the app available without a connection. BUILD changes with every build.
-const NAME = 'hexavideo-5a0185fe4f72';
+const NAME = 'hexavideo-d7bbb9527ac4';
 const FILES = ['./', 'index.html', 'main.js', 'worker.js', 'hexavideo_bg.wasm', 'icon.svg', 'icon-192.png', 'manifest.webmanifest'];
 
 self.addEventListener('install', (e) => {
