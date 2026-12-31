@@ -1,6 +1,6 @@
 // Lets the app start without the internet: it prefers the network, so that updates arrive at once,
 // and falls back to the last copy.
-const CACHE = "hexagames", FILES = ["./","hexagames.js","hexagames_bg.wasm","icon-192.png","icon-512.png","icon-maskable.png","icon.png","manifest.webmanifest","pwa.js","snippets/hexagames-0ac830dc915e35ad/web/bridge.js","snippets/hexagames-7d16178cd5793b5c/web/bridge.js","snippets/hexagames-bf2e73f9d51b38cc/web/bridge.js","snippets/hexagames-de0b15cc2e4582f9/web/bridge.js"];
+const CACHE = "hexagames", FILES = ["./","hexagames.js","hexagames_bg.wasm","icon-192.png","icon-512.png","icon-maskable.png","icon.png","manifest.webmanifest","pwa.js","snippets/hexagames-0ac830dc915e35ad/web/bridge.js","snippets/hexagames-7d16178cd5793b5c/web/bridge.js","snippets/hexagames-7faa2729c8aa0ba6/web/bridge.js","snippets/hexagames-bf2e73f9d51b38cc/web/bridge.js","snippets/hexagames-de0b15cc2e4582f9/web/bridge.js","snippets/hexagames-f88ef1e02f431cd8/web/bridge.js"];
 self.addEventListener("install", (e) => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES))); });
 self.addEventListener("activate", (e) => e.waitUntil(clients.claim()));
 self.addEventListener("fetch", (e) => {
