@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>@TITLE@</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; overscroll-behavior: none }
+  body { font: 16px/1.3 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent }
+  #stage { position: absolute; left: 50%; top: 50%; transform-origin: 0 0; overflow: hidden }
+  #stage > * { position: absolute; box-sizing: border-box; margin: 0; font-family: inherit; line-height: 1.3; border: 0; padding: 0 }
+  #stage > :focus-visible, .row:focus-visible, #note button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+  .Text, .Button { display: flex; flex-direction: column; justify-content: center; white-space: pre-wrap; overflow: hidden; overflow-wrap: anywhere }
+  .Text, .Box, .Picture { background: none; color: inherit; user-select: none; -webkit-user-select: none }
+  .Button { cursor: pointer; padding: 0 8px !important; user-select: none; -webkit-user-select: none; touch-action: manipulation }
+  .Button:hover { filter: brightness(1.08) } .Button:active { filter: brightness(.9) }
+  .Field, .Area, .Choice { border: 1px solid var(--line) !important; padding: 0 10px !important; outline-offset: -1px !important }
+  .Area { padding: 8px 10px !important; resize: none }
+  .Check { display: flex; align-items: center; gap: 8px; cursor: pointer; overflow: hidden }
+  .Check input { flex: none; width: 1.25em; height: 1.25em; margin: 0; accent-color: var(--accent) }
+  .Slider { accent-color: var(--accent) }
+  .List { border: 1px solid var(--line) !important; overflow: auto; padding: 4px !important }
+  .row { padding: 5px 8px; border-radius: 6px; cursor: pointer; min-height: 1.3em; overflow-wrap: anywhere }
+  .row[aria-selected=true] { background: var(--accent); color: var(--on) }
+  .Picture { object-fit: contain }
+  #note { position: fixed; inset: 0; display: grid; place-items: center; background: #0008; padding: 24px }
+  #note[hidden] { display: none }
+  #note div { background: var(--bg); color: var(--fg); border-radius: 12px; padding: 20px; max-width: 420px; max-height: 80vh; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere }
+  #note button { display: block; margin: 16px 0 0 auto; padding: 9px 26px; border: 0; border-radius: 8px; background: var(--accent); color: var(--on); font: inherit; cursor: pointer }
+</style>
+</head>
+<body>
+<main id="stage"></main>
+<div id="note" role="alertdialog" aria-modal="true" aria-labelledby="say" hidden><div><span id="say"></span><button>OK</button></div></div>
+<noscript>This app needs JavaScript.</noscript>
+<script id="app" type="application/json">@APP@</script>
+<script>
+"use strict";
+// Made with HexaMaker. The code of the app is a tree in the text above; nothing here is taken from elsewhere.
+// Runs the app: the same as run.rs of HexaMaker. `host` is what the page around it can do.
+function Machine(app, kept, host) {
+  const STEPS = 1e6, DEPTH = 600, LONG = 1e6, MANY = 1e5;
+  const COLORS = app.colors, fns = new Map(Object.entries(app.functions)), at = new Map();
+  app.screens.forEach((s, n) => s.items.forEach((i) => at.set(i.name, [n, i])));
+  const m = { app, screen: 0, vars: new Map(), messages: [], keys: new Set(), held: null, kept, fault: null };
+  const broken = new Set();
+  let frames = [], steps = 0, depth = 0, line = 0, opened = true, behind = 0;
+  const STOP = { stop: true };
+  class Item { constructor(name) { this.name = name } }
+  const fail = (t) => { throw { fault: t } };
+  const chars = (t) => [...t];
+  const short = (t) => chars(t).length > 30 ? chars(t).slice(0, 30).join("") + "…" : t;
+
+  function numberText(x) {
+    const a = Math.abs(x);
+    if (a >= 1e21) return x < 0 ? "-∞" : "∞";
+    const d = a < 1e5 ? 10 : a < 1e10 ? 5 : 0, f = 10 ** d;
+    let t = (d ? Math.floor(x * f + 0.5) / f : Math.floor(x + 0.5)).toFixed(d);
+    if (t.includes(".")) t = t.replace(/0+$/, "").replace(/\.$/, "");
+    return t === "-0" ? "0" : t;
+  }
+  function toNumber(t) {
+    t = t.trim();
+    if (!t.includes(".")) t = t.replace(",", ".");
+    return /^[+-]?(\d+\.?\d*|\.\d+)$/.test(t) && t.length < 300 ? Number(t) : null;
+  }
+  const text = (v) => v === null ? "" : typeof v === "number" ? numberText(v) : v instanceof Item ? v.name : Array.isArray(v) ? v.map(text).join(", ") : String(v);
+  const what = (v) => v === null ? "Nothing" : Array.isArray(v) ? "A list" : `“${short(text(v))}”`;
+  function number(v) {
+    if (typeof v === "number") return v;
+    if (typeof v !== "string") fail(`${what(v)} is not a number.`);
+    const n = toNumber(v);
+    if (n === null) fail(v.trim() === "" ? "There is no number here, the text is empty." : `“${short(v)}” is not a number.`);
+    return n;
+  }
+  const yes = (v) => typeof v === "boolean" ? v : fail(`${what(v)} is neither true nor false.`);
+  const list = (v) => Array.isArray(v) ? v : fail(`${what(v)} is not a list.`);
+  const thing = (v) => v instanceof Item ? v.name : fail(`${what(v)} is not a thing on a screen.`);
+  const many = (n) => { if (n > MANY) fail("This list is too long.") };
+  const size = new TextEncoder();
+  const fits = (t) => t.length > LONG / 4 && size.encode(t).length > LONG ? fail("This text is too long.") : t;
+  function same(a, b) {
+    if (typeof a === "number" && typeof b === "string") return toNumber(b) === a;
+    if (typeof b === "number" && typeof a === "string") return toNumber(a) === b;
+    if (Array.isArray(a) && Array.isArray(b)) return a.length === b.length && a.every((x, i) => same(x, b[i]));
+    if (a instanceof Item && b instanceof Item) return a.name === b.name;
+    return a === b;
+  }
+  // By letters, not by the halves that JavaScript stores for some of them.
+  function order(a, b) {
+    const x = chars(a), y = chars(b);
+    for (let i = 0; i < x.length && i < y.length; i++) if (x[i] !== y[i]) return x[i].codePointAt(0) - y[i].codePointAt(0);
+    return x.length - y.length;
+  }
+  function compare(a, b) {
+    if (typeof a === "string" && typeof b === "string" && (toNumber(a) === null || toNumber(b) === null)) return order(a, b);
+    const x = number(a), y = number(b);
+    return x < y ? -1 : x > y ? 1 : 0;
+  }
+  function place(v, len) {
+    const n = number(v);
+    if (n % 1 || n < 1 || n > len) fail(len ? `There is no number ${numberText(n)}. The last one is ${len}.` : `There is no number ${numberText(n)}, because this is empty.`);
+    return n - 1;
+  }
+  const step = () => { if (++steps > STEPS) fail("This takes too long. Does a loop never end?") };
+  const deeper = () => { if (++depth > DEPTH) fail("Functions call each other too often.") };
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+  const HAS = { text: "Text Button Field Area Check Choice List", size: "Text Button Field Area Check Choice List", on: "Check", value: "Slider", items: "Choice List", chosen: "Choice List" };
+  const lined = (i) => i.kind === "Choice" || i.kind === "List";
+  const KEYS = { width: "w", height: "h" };
+  function item(n, p) {
+    const i = at.get(n)[1];
+    if (HAS[p] && !HAS[p].split(" ").includes(i.kind)) fail(`“${n}” has no ${p}.`);
+    return i;
+  }
+  function prop(n, p) {
+    const i = item(n, p);
+    if (p === "text" && lined(i)) return i.items[i.chosen - 1] ?? "";
+    if (p === "color" || p === "fill") return i[p] ?? "";
+    return p === "items" ? [...i.items] : i[KEYS[p] ?? p];
+  }
+  function colour(v) {
+    const t = text(v);
+    if (t === "") return null;
+    const c = t.trim().toLowerCase();
+    if (Object.hasOwn(COLORS, c)) return COLORS[c];
+    if (/^#[0-9a-f]{6}$/.test(c)) return c;
+    if (/^#[0-9a-f]{3}$/.test(c)) return "#" + chars(c.slice(1)).map((x) => x + x).join("");
+    fail(`“${short(t)}” is not a colour. Use a name like red, or #ff8800.`);
+  }
+  function setProp(n, p, v) {
+    const i = item(n, p);
+    if (p === "x" || p === "y") i[p] = clamp(number(v), -1e5, 1e5);
+    else if (p === "width" || p === "height") i[KEYS[p]] = clamp(number(v), 0, 1e4);
+    else if (p === "size") i.size = clamp(number(v), 4, 200);
+    else if (p === "value") i.value = Math.min(Math.max(number(v), i.min), i.max);
+    else if (p === "chosen") { const c = number(v); i.chosen = c >= 1 && c <= i.items.length ? Math.floor(c) : 0 }
+    else if (p === "visible" || p === "on") i[p] = yes(v);
+    else if (p === "items") { i.items = list(v).map(text); if (i.chosen > i.items.length) i.chosen = 0 }
+    else if (p === "color" || p === "fill") i[p] = colour(v);
+    else if (lined(i)) i.chosen = i.items.indexOf(text(v)) + 1;
+    else i.text = text(v);
+  }
+
+  function block(b) {
+    deeper();
+    for (const l of b) {
+      line = l[1];
+      step();
+      const f = run(l);
+      if (f) { depth--; return f }
+    }
+    depth--;
+  }
+  function run(l) {
+    const [kind, at, a, b, c] = l;
+    switch (kind) {
+      case "set": {
+        let v = eval_(c);
+        if (b !== "=") v = op(b, eval_(a), v);
+        return set(a, v);
+      }
+      case "local": frames.at(-1).set(a, eval_(b)); return;
+      case "if":
+        for (const [cond, body] of a) if (yes(eval_(cond))) return block(body);
+        return block(b);
+      case "repeat": {
+        const n = Math.floor(number(eval_(a)));
+        for (let i = 0; i < n; i++) {
+          step();
+          const f = block(b);
+          if (f === STOP) break;
+          if (f) return f;
+        }
+        return;
+      }
+      case "while":
+        for (;;) {
+          step();
+          line = at;
+          if (!yes(eval_(a))) return;
+          const f = block(b);
+          if (f === STOP) return;
+          if (f) return f;
+        }
+      case "for":
+        for (const v of list(eval_(b))) {
+          step();
+          frames.at(-1).set(a, v);
+          const f = block(c);
+          if (f === STOP) break;
+          if (f) return f;
+        }
+        return;
+      case "return": return { value: a ? eval_(a) : null };
+      case "stop": return STOP;
+      case "call": eval_(a);
+    }
+  }
+  function set(to, v) {
+    if (to[0] === "var") {
+      const f = frames.at(-1);
+      (f.has(to[1]) ? f : m.vars).set(to[1], v);
+    } else if (to[0] === "prop") {
+      setProp(thing(eval_(to[1])), to[2], v);
+    } else {
+      const l = [...list(eval_(to[1]))];
+      l[place(eval_(to[2]), l.length)] = v;
+      set(to[1], l);
+    }
+  }
+  function eval_(e) {
+    step();
+    deeper();
+    const v = value(e);
+    depth--;
+    return v;
+  }
+  function value(e) {
+    const [kind, a, b, c] = e;
+    switch (kind) {
+      case "num": case "text": case "bool": return a;
+      case "item": return new Item(a);
+      case "var": {
+        const f = frames.at(-1);
+        if (f.has(a)) return f.get(a);
+        return m.vars.has(a) ? m.vars.get(a) : fail(`“${a}” has no value yet.`);
+      }
+      case "prop": return prop(thing(eval_(a)), b);
+      case "at": {
+        const l = eval_(a), i = eval_(b);
+        if (typeof l === "string") { const t = chars(l); return t[place(i, t.length)] }
+        return list(l)[place(i, l.length)];
+      }
+      case "list": return a.map(eval_);
+      case "minus": return -number(eval_(a));
+      case "not": return !yes(eval_(a));
+      case "op":
+        if (a === "and") return yes(eval_(b)) && yes(eval_(c));
+        if (a === "or") return yes(eval_(b)) || yes(eval_(c));
+        return op(a, eval_(b), eval_(c));
+      case "call": {
+        const v = b.map(eval_), f = fns.get(a);
+        if (f) {
+          frames.push(new Map(f.takes.map((n, i) => [n, v[i]])));
+          const l = line, r = block(f.body);
+          line = l;
+          frames.pop();
+          return r ? r.value : null;
+        }
+        if (a === "add" || a === "remove" || a === "clear") {
+          const thing = v[0] instanceof Item;
+          let l = list(thing ? prop(v[0].name, "items") : v[0]);
+          if (a === "add") {
+            many(l.length + 1);
+            steps += Math.floor(l.length / 20);
+            l = [...l, v[1]];
+          } else if (a === "remove") {
+            const n = place(v[1], l.length);
+            l = l.filter((_, i) => i !== n);
+          } else l = [];
+          if (thing) setProp(v[0].name, "items", l); else set(b[0], l);
+          return null;
+        }
+        return DO[a](...v);
+      }
+    }
+  }
+  function op(o, a, b) {
+    switch (o) {
+      case "==": return same(a, b);
+      case "!=": return !same(a, b);
+      case "<": return compare(a, b) < 0;
+      case "<=": return compare(a, b) <= 0;
+      case ">": return compare(a, b) > 0;
+      case ">=": return compare(a, b) >= 0;
+      case "+":
+        if (typeof a === "number" && typeof b === "number") return a + b;
+        if (Array.isArray(a) && Array.isArray(b)) { many(a.length + b.length); return [...a, ...b] }
+        return fits(text(a) + text(b));
+    }
+    const x = number(a), y = number(b);
+    if (o === "-") return x - y;
+    if (o === "*") return x * y;
+    if (y === 0) fail("Nothing can be divided by 0.");
+    return o === "/" ? x / y : x - y * Math.floor(x / y);
+  }
+  const plain = (v) => v instanceof Item ? v.name : Array.isArray(v) ? v.map(plain) : typeof v === "number" && !isFinite(v) ? null : v;
+  const back = (v) => Array.isArray(v) ? v.map(back) : v === null || typeof v === "object" ? null : v;
+  const best = (less) => (...v) => {
+    const l = (v.length === 1 && Array.isArray(v[0]) ? v[0] : v).map(number);
+    return l.length ? l.reduce((a, x) => (x < a) === less ? x : a) : fail("The list is empty.");
+  };
+  function note(t) {
+    const p = /^([A-Ga-g])([#b]?)([0-8])$/.exec(t);
+    return p && 440 * 2 ** (({ C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }[p[1].toUpperCase()] + ({ "#": 1, b: -1 }[p[2]] ?? 0) + p[3] * 12 - 57) / 12);
+  }
+  const two = (n) => String(n).padStart(2, "0");
+  const DO = {
+    go(v) {
+      const n = app.screens.findIndex((s) => s.name === text(v));
+      if (n < 0) fail(`There is no screen “${short(text(v))}”.`);
+      m.screen = n;
+      opened = true;
+      return null;
+    },
+    message(v) { if (m.messages.length < 20) m.messages.push(text(v)); return null },
+    show(v) { setProp(thing(v), "visible", true); return null },
+    hide(v) { setProp(thing(v), "visible", false); return null },
+    save(k, v) { kept[" " + text(k)] = plain(v); host.keep(kept); return null },
+    load(k, v = null) { return Object.hasOwn(kept, " " + text(k)) ? back(kept[" " + text(k)]) : v },
+    open(v) {
+      if (!/^(https:\/\/|http:\/\/|mailto:)/.test(text(v))) fail("The address has to start with https://");
+      host.open(text(v));
+      return null;
+    },
+    copy(v) { host.copy(text(v)); return null },
+    sound(v) { host.play(Object.hasOwn(app.sounds, text(v)) ? app.sounds[text(v)] : fail(`There is no sound “${short(text(v))}”.`)); return null },
+    tone(v, s) { const f = clamp((typeof v === "string" ? note(v) : null) ?? number(v), 20, 20000); host.play([[0, f, f, clamp(number(s), 0.02, 10), 1]]); return null },
+    number,
+    round(x, d) { const f = 10 ** (d === undefined ? 0 : Math.floor(clamp(number(d), 0, 10))); return Math.floor(number(x) * f + 0.5) / f },
+    floor: (x) => Math.floor(number(x)),
+    ceil: (x) => Math.ceil(number(x)),
+    random(a, b) {
+      const x = Math.ceil(number(a)), y = Math.floor(number(b));
+      if (y < x) fail("The first number has to be the smaller one.");
+      return x + Math.floor(Math.random() * (y - x + 1));
+    },
+    min: best(true),
+    max: best(false),
+    abs: (x) => Math.abs(number(x)),
+    sqrt(v) { const x = number(v); return x < 0 ? fail("A number below 0 has no square root.") : Math.sqrt(x) },
+    power(a, b) { const r = number(a) ** number(b); return isNaN(r) ? fail("This power does not exist.") : r },
+    sin: (x) => Math.sin(number(x) * (Math.PI / 180)),
+    cos: (x) => Math.cos(number(x) * (Math.PI / 180)),
+    text,
+    length: (v) => Array.isArray(v) ? v.length : chars(text(v)).length,
+    upper: (v) => text(v).toUpperCase(),
+    lower: (v) => text(v).toLowerCase(),
+    trim: (v) => text(v).trim(),
+    part(t, a, b) {
+      const c = chars(text(t)), x = clamp(Math.floor(number(a)), 1, 1e9), y = clamp(Math.floor(number(b)), 0, c.length);
+      return c.slice(x - 1, Math.max(y, x - 1)).join("");
+    },
+    replace: (t, a, b) => text(a) === "" ? text(t) : fits(text(t).split(text(a)).join(text(b))),
+    split(a, b) {
+      const l = text(a) === "" ? [] : text(b) === "" ? chars(text(a)) : text(a).split(text(b));
+      many(l.length);
+      return l;
+    },
+    contains: (v, x) => Array.isArray(v) ? v.some((y) => same(y, x)) : text(v).includes(text(x)),
+    find(v, x) {
+      if (Array.isArray(v)) return v.findIndex((y) => same(y, x)) + 1;
+      const n = text(v).indexOf(text(x));
+      return n < 0 ? 0 : chars(text(v).slice(0, n)).length + 1;
+    },
+    join: (l, s) => list(l).map(text).join(text(s)),
+    range(a, b) {
+      const x = number(a), n = Math.max(0, Math.floor(number(b) - x) + 1);
+      many(n);
+      return Array.from({ length: n }, (_, i) => x + i);
+    },
+    sort(v) {
+      const l = list(v), n = l.map((x) => typeof x === "number" ? x : typeof x === "string" ? toNumber(x) : null);
+      if (n.includes(null)) return [...l].sort((a, b) => order(text(a), text(b)));
+      return l.map((x, i) => [n[i], x]).sort((a, b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0).map((x) => x[1]);
+    },
+    reverse: (v) => [...list(v)].reverse(),
+    shuffle(v) {
+      const l = [...list(v)];
+      for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [l[i], l[j]] = [l[j], l[i]] }
+      return l;
+    },
+    pick: (v) => list(v).length ? v[Math.floor(Math.random() * v.length)] : fail("The list is empty."),
+    key: (v) => m.keys.has(text(v).toLowerCase()),
+    pressed: (v) => m.held === at.get(thing(v))[1].id,
+    touching(a, b) {
+      const [p, x] = at.get(thing(a)), [q, y] = at.get(thing(b));
+      return x !== y && p === m.screen && q === m.screen && x.visible && y.visible && x.x < y.x + y.w && y.x < x.x + x.w && x.y < y.y + y.h && y.y < x.y + x.h;
+    },
+    clock: () => Date.now() / 1000,
+    date() { const d = new Date(); return `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}` },
+    time() { const d = new Date(); return `${two(d.getHours())}:${two(d.getMinutes())}` },
+  };
+
+  // `code` is what happens, `where` says it in words. `tick` is the screen of repeated code.
+  m.event = (code, where, tick) => {
+    steps = 0;
+    for (let chain = 1; ; chain++) {
+      frames = [new Map()];
+      depth = 0;
+      try {
+        block(code);
+      } catch (e) {
+        if (!e.fault && !(e instanceof RangeError)) throw e;
+        if (tick) broken.add(tick);
+        m.fault = { where, line, text: e.fault ?? "Functions call each other too often." };
+      }
+      if (!opened) return;
+      opened = false;
+      behind = 0;
+      if (chain > 50) { m.fault = { where, line, text: "Screens open each other without an end." }; return }
+      const s = app.screens[m.screen];
+      [code, where, tick] = [s.open, `When ${s.name} opens`, null];
+    }
+  };
+  m.advance = (seconds) => {
+    const s = app.screens[m.screen];
+    if (broken.has(s) || !s.tick.length || m.messages.length) return false;
+    behind += seconds;
+    let ran = 0;
+    while (behind >= s.every) {
+      behind -= s.every;
+      m.event(s.tick, `Again and again on ${s.name}`, s);
+      if (++ran >= 5 || app.screens[m.screen] !== s || broken.has(s) || m.messages.length) behind = 0;
+    }
+    return ran > 0;
+  };
+  m.text = text;
+  m.start = () => m.event(app.start, "When the app starts");
+  return m;
+}
+if (typeof document !== "undefined") {
+  const app = JSON.parse(document.getElementById("app").textContent);
+  const $ = (id) => document.getElementById(id), stage = $("stage"), note = $("note"), ok = note.querySelector("button");
+  const store = "hexamaker:" + app.id;
+  let kept = {};
+  try { kept = JSON.parse(localStorage.getItem(store)) ?? {} } catch { /* private window */ }
+  // Each tone: start, pitch at its start and end, length, wave. The loudness falls to nothing.
+  let ac = null, voices = 0;
+  function play(tones) {
+    try { ac ??= new AudioContext() } catch { return }
+    ac.resume();
+    for (const [start, from, to, len, wave] of tones) {
+      if (voices >= 24) return;
+      const o = ac.createOscillator(), g = ac.createGain(), at = ac.currentTime + start;
+      o.type = ["sine", "triangle", "square", "sawtooth"][wave];
+      o.frequency.setValueAtTime(from, at);
+      o.frequency.linearRampToValueAtTime(to, at + len);
+      g.gain.setValueAtTime(0, at);
+      g.gain.linearRampToValueAtTime([0.4, 0.4, 0.12, 0.2][wave], at + 0.005);
+      g.gain.linearRampToValueAtTime(0, at + len);
+      o.connect(g).connect(ac.destination);
+      voices++;
+      o.onended = () => { voices-- };
+      o.start(at);
+      o.stop(at + len);
+    }
+  }
+  const m = Machine(app, kept, {
+    play,
+    keep(k) { try { localStorage.setItem(store, JSON.stringify(k)) } catch { /* private window or full */ } },
+    open(u) { const a = document.createElement("a"); [a.href, a.target, a.rel] = [u, "_blank", "noopener"]; a.click() },
+    copy(t) {
+      navigator.clipboard?.writeText(t).catch(() => {});
+      if (navigator.clipboard) return;
+      const a = document.createElement("textarea");
+      a.value = t;
+      document.body.append(a);
+      a.select();
+      document.execCommand("copy");
+      a.remove();
+    },
+  });
+  const T = app.dark ? { bg: "#1e1e20", fg: "#ededf0", field: "#2c2c30", line: "#4a4a51" } : { bg: "#ffffff", fg: "#1b1b1d", field: "#f4f4f6", line: "#c9c9d0" };
+  const on = (c) => { const [r, g, b] = [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)); return r * 0.299 + g * 0.587 + b * 0.114 > 150 ? "#1b1b1d" : "#ffffff" };
+  const root = document.documentElement.style;
+  for (const [k, v] of Object.entries({ bg: T.bg, fg: T.fg, line: T.line, accent: app.accent, on: on(app.accent) })) root.setProperty("--" + k, v);
+  document.body.style.color = T.fg;
+  document.documentElement.style.colorScheme = app.dark ? "dark" : "light";
+
+  let shown = -1, all = [];
+  function make(i) {
+    const run = (n) => () => { m.event(i.code[n], i.when[n]); draw() };
+    const el = document.createElement({ Field: "input", Area: "textarea", Slider: "input", Choice: "select", Picture: "img", Check: "label", Button: "button" }[i.kind] ?? "div");
+    el.className = i.kind;
+    const e = { i, el, last: {} };
+    if (i.kind === "Field" || i.kind === "Area") {
+      el.placeholder = i.hint;
+      el.setAttribute("aria-label", i.hint || i.name);
+      el.oninput = () => { i.text = el.value; run(0)() };
+      if (i.kind === "Field") { el.autocomplete = "off"; el.onkeydown = (k) => { if (k.key === "Enter" && !k.isComposing) run(1)() } }
+    } else if (i.kind === "Slider") {
+      Object.assign(el, { type: "range", min: i.min, max: i.max, step: i.step || "any" });
+      el.setAttribute("aria-label", i.name);
+      el.oninput = () => { i.value = Number(el.value); run(0)() };
+    } else if (i.kind === "Choice") {
+      el.setAttribute("aria-label", i.name);
+      el.onchange = () => { i.chosen = el.selectedIndex + (el.dataset.none ? 0 : 1); run(0)() };
+    } else if (i.kind === "Check") {
+      e.box = document.createElement("input");
+      e.box.type = "checkbox";
+      e.label = document.createElement("span");
+      el.append(e.box, e.label);
+      e.box.onchange = () => { i.on = e.box.checked; run(0)() };
+    } else if (i.kind === "List") {
+      el.setAttribute("role", "listbox");
+      el.setAttribute("aria-label", i.name);
+    } else {
+      if (i.kind === "Picture") { el.src = app.pictures[i.picture] ?? "data:image/gif;base64,R0lGODlhAQABAAAAACw="; el.alt = i.name; el.draggable = false }
+      const click = i.kind === "Button" || i.code[0].length;
+      if (click) {
+        el.onclick = run(0);
+        if (i.kind !== "Button") {
+          el.style.cursor = "pointer";
+          el.tabIndex = 0;
+          el.setAttribute("role", "button");
+          el.onkeydown = (k) => { if (k.key === "Enter" || k.key === " ") { k.preventDefault(); run(0)() } };
+        }
+      }
+      // Without this, a finger that moves off a held button would scroll instead.
+      if (click) el.style.touchAction = "none";
+      el.onpointerdown = () => { m.held = i.id };
+    }
+    return e;
+  }
+  addEventListener("pointerup", () => { m.held = null });
+  addEventListener("pointercancel", () => { m.held = null });
+  function draw() {
+    if (shown !== m.screen) {
+      shown = m.screen;
+      const s = app.screens[shown];
+      m.held = null;
+      all = s.items.map(make);
+      stage.replaceChildren(...all.map((e) => e.el));
+      stage.style.background = document.body.style.background = s.color ?? T.bg;
+    }
+    for (const { i, el, last, box, label } of all) {
+      const put = (k, v, f) => { if (last[k] !== v) { last[k] = v; f(v) } };
+      const style = (k, v) => put(k, v, () => { el.style[k] = v });
+      style("display", i.visible ? "" : "none");
+      style("left", i.x + "px"); style("top", i.y + "px"); style("width", i.w + "px"); style("height", i.h + "px");
+      style("borderRadius", i.round + "px");
+      const letters = i.kind !== "Box" && i.kind !== "Picture" && i.kind !== "Slider";
+      const own = i.kind === "Button" || i.kind === "Box" ? app.accent : i.kind === "Field" || i.kind === "Area" || i.kind === "Choice" || i.kind === "List" ? T.field : "transparent";
+      const fill = i.fill ?? own;
+      style("background", fill);
+      if (letters) {
+        style("fontSize", i.size + "px");
+        style("fontWeight", i.bold ? "700" : "400");
+        style("textAlign", ["left", "center", "right"][i.align]);
+        style("color", i.color ?? (i.fill || i.kind === "Button" ? on(fill) : T.fg));
+      }
+      if (i.kind === "Text" || i.kind === "Button") put("text", i.text, (t) => { el.textContent = t });
+      else if (i.kind === "Field" || i.kind === "Area") { if (el.value !== i.text) el.value = i.text }
+      else if (i.kind === "Slider") { if (Number(el.value) !== i.value) el.value = i.value }
+      else if (box) { if (box.checked !== i.on) box.checked = i.on; put("text", i.text, (t) => { label.textContent = t }) }
+      else if (i.kind === "Choice") {
+        put("items", JSON.stringify([i.items, !i.chosen]), () => {
+          el.dataset.none = i.chosen ? "" : "1";
+          el.replaceChildren(...(i.chosen ? [] : [""]).concat(i.items).map((t) => new Option(t)));
+        });
+        const n = i.chosen ? i.chosen - 1 : 0;
+        if (el.selectedIndex !== n) el.selectedIndex = n;
+      } else if (i.kind === "List") {
+        put("items", JSON.stringify(i.items), () => el.replaceChildren(...i.items.map((t, n) => {
+          const r = document.createElement("div");
+          [r.className, r.textContent, r.tabIndex] = ["row", t, 0];
+          r.setAttribute("role", "option");
+          r.onclick = () => { i.chosen = n + 1; m.event(i.code[0], i.when[0]); draw() };
+          r.onkeydown = (k) => { if (k.key === "Enter" || k.key === " ") { k.preventDefault(); r.onclick() } };
+          return r;
+        })));
+        [...el.children].forEach((r, n) => { const s = String(n + 1 === i.chosen); if (r.getAttribute("aria-selected") !== s) r.setAttribute("aria-selected", s) });
+      }
+    }
+    if (m.fault) {
+      m.messages.push(`There is a mistake in this app.\n${m.fault.where}, line ${m.fault.line}: ${m.fault.text}`);
+      m.fault = null;
+    }
+    if (note.hidden && m.messages.length) { $("say").textContent = m.messages[0]; note.hidden = false; m.keys.clear(); ok.focus() }
+  }
+  ok.onclick = () => { m.messages.shift(); note.hidden = true; draw() };
+  function fit() {
+    const k = Math.min(innerWidth / app.w, innerHeight / app.h);
+    Object.assign(stage.style, { width: app.w + "px", height: app.h + "px", transform: `scale(${k}) translate(-50%, -50%)` });
+  }
+  addEventListener("resize", fit);
+  const name = (k) => ({ ArrowLeft: "left", ArrowRight: "right", ArrowUp: "up", ArrowDown: "down", " ": "space", Enter: "enter" })[k.key] ?? (/^[a-z0-9]$/i.test(k.key) ? k.key.toLowerCase() : null);
+  const typing = () => /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName);
+  addEventListener("keydown", (k) => { const n = name(k); if (n && !typing() && note.hidden) { m.keys.add(n); if (n.length > 1 && document.activeElement === document.body) k.preventDefault() } });
+  addEventListener("keyup", (k) => m.keys.delete(name(k)));
+  addEventListener("blur", () => { m.keys.clear(); m.held = null });
+  fit();
+  m.start();
+  draw();
+  let before = performance.now();
+  requestAnimationFrame(function next(now) {
+    if (m.advance(Math.min(0.25, (now - before) / 1000))) draw();
+    before = now;
+    requestAnimationFrame(next);
+  });
+}
+</script>
+</body>
+</html>
