@@ -1,9 +1,9 @@
-import { discard_work, download, get_setting, pick_file, set_setting, set_state } from './snippets/hexamaker-ac6279f590ba9c6b/web/bridge.js';
-import * as import1 from "./snippets/hexamaker-ac6279f590ba9c6b/web/bridge.js"
-import * as import2 from "./snippets/hexamaker-ac6279f590ba9c6b/web/bridge.js"
-import * as import3 from "./snippets/hexamaker-ac6279f590ba9c6b/web/bridge.js"
-import * as import4 from "./snippets/hexamaker-ac6279f590ba9c6b/web/bridge.js"
-import * as import5 from "./snippets/hexamaker-ac6279f590ba9c6b/web/bridge.js"
+import { discard_work, download, get_setting, pick_file, play_tones, set_setting, set_state } from './snippets/hexamaker-589c7bc6a2e3a4a5/web/bridge.js';
+import * as import1 from "./snippets/hexamaker-589c7bc6a2e3a4a5/web/bridge.js"
+import * as import2 from "./snippets/hexamaker-589c7bc6a2e3a4a5/web/bridge.js"
+import * as import3 from "./snippets/hexamaker-589c7bc6a2e3a4a5/web/bridge.js"
+import * as import4 from "./snippets/hexamaker-589c7bc6a2e3a4a5/web/bridge.js"
+import * as import5 from "./snippets/hexamaker-589c7bc6a2e3a4a5/web/bridge.js"
 
 function __wbg_get_imports() {
     const import0 = {
@@ -631,7 +631,7 @@ function __wbg_get_imports() {
         __wbg_disable_cb3792586052c86d: function(arg0, arg1) {
             arg0.disable(arg1 >>> 0);
         },
-        __wbg_discard_work_85fc2138bbab4d3a: function(arg0, arg1) {
+        __wbg_discard_work_8f37b860516ea17a: function(arg0, arg1) {
             discard_work(getStringFromWasm0(arg0, arg1));
         },
         __wbg_disconnect_7a5647126e53476a: function(arg0) {
@@ -641,7 +641,7 @@ function __wbg_get_imports() {
             const ret = arg0.document;
             return isLikeNone(ret) ? 0 : addToExternrefTable0(ret);
         },
-        __wbg_download_fa6e5535f9c1c402: function(arg0, arg1, arg2, arg3) {
+        __wbg_download_ad76cfb9a662ca5a: function(arg0, arg1, arg2, arg3) {
             download(getStringFromWasm0(arg0, arg1), getArrayU8FromWasm0(arg2, arg3));
         },
         __wbg_drawArraysInstancedANGLE_ea713c1fccdbef9c: function(arg0, arg1, arg2, arg3, arg4) {
@@ -972,7 +972,7 @@ function __wbg_get_imports() {
             const ret = Reflect.get(arg0, arg1);
             return ret;
         }, arguments); },
-        __wbg_get_setting_5eeaa864c02f173d: function(arg0, arg1, arg2) {
+        __wbg_get_setting_418d84c468a2e99b: function(arg0, arg1, arg2) {
             const ret = get_setting(getStringFromWasm0(arg1, arg2));
             var ptr1 = isLikeNone(ret) ? 0 : passStringToWasm0(ret, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
             var len1 = WASM_VECTOR_LEN;
@@ -1006,10 +1006,10 @@ function __wbg_get_imports() {
             const ret = arg0.height;
             return ret;
         },
-        __wbg_hexamakerFailed_997e375c43bf8097: function(arg0, arg1) {
+        __wbg_hexamakerFailed_fdbe38c983ac1c68: function(arg0, arg1) {
             hexamakerFailed(getStringFromWasm0(arg0, arg1));
         },
-        __wbg_hexamakerReady_5ad320defbf3f20d: function() {
+        __wbg_hexamakerReady_fcd0b28e42696df7: function() {
             hexamakerReady();
         },
         __wbg_hidden_35627356eb501d82: function(arg0) {
@@ -1547,7 +1547,7 @@ function __wbg_get_imports() {
             const ret = arg0.performance;
             return isLikeNone(ret) ? 0 : addToExternrefTable0(ret);
         },
-        __wbg_pick_file_dce66a597c5792cc: function(arg0, arg1, arg2) {
+        __wbg_pick_file_dbd3c26bef7d2c13: function(arg0, arg1, arg2) {
             pick_file(getStringFromWasm0(arg0, arg1), arg2);
         },
         __wbg_pixelStorei_3be5b49dd2f6b227: function(arg0, arg1, arg2) {
@@ -1555,6 +1555,9 @@ function __wbg_get_imports() {
         },
         __wbg_pixelStorei_4e683538ee5a404b: function(arg0, arg1, arg2) {
             arg0.pixelStorei(arg1 >>> 0, arg2);
+        },
+        __wbg_play_tones_6fbf0ee14a61e0b9: function(arg0, arg1) {
+            play_tones(getArrayF64FromWasm0(arg0, arg1));
         },
         __wbg_polygonOffset_77311ad8b4c399b1: function(arg0, arg1, arg2) {
             arg0.polygonOffset(arg1, arg2);
@@ -2151,7 +2154,7 @@ function __wbg_get_imports() {
         __wbg_set_sampler_35b5b2e68532815b: function(arg0, arg1) {
             arg0.sampler = arg1;
         },
-        __wbg_set_setting_145afd55ea623c29: function(arg0, arg1, arg2, arg3) {
+        __wbg_set_setting_14de4b8949657f08: function(arg0, arg1, arg2, arg3) {
             set_setting(getStringFromWasm0(arg0, arg1), getStringFromWasm0(arg2, arg3));
         },
         __wbg_set_shader_location_e0fdb186c91ac5df: function(arg0, arg1) {
@@ -2169,7 +2172,7 @@ function __wbg_get_imports() {
         __wbg_set_src_factor_e72cbac8c7084adc: function(arg0, arg1) {
             arg0.srcFactor = __wbindgen_enum_GpuBlendFactor[arg1];
         },
-        __wbg_set_state_192a7d40f41f5c06: function(arg0, arg1, arg2) {
+        __wbg_set_state_d26e5b60c531a119: function(arg0, arg1, arg2) {
             set_state(getStringFromWasm0(arg0, arg1), arg2 !== 0);
         },
         __wbg_set_stencil_back_4df76dba55137aa9: function(arg0, arg1) {
@@ -2700,7 +2703,7 @@ function __wbg_get_imports() {
             return ret;
         },
         __wbindgen_generic_0000000000000001: function(arg0, arg1) {
-            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [Externref], shim_idx: 1392, ret: Result(Unit), inner_ret: Some(Result(Unit)) }, mutable: true }) -> Externref`.
+            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [Externref], shim_idx: 1389, ret: Result(Unit), inner_ret: Some(Result(Unit)) }, mutable: true }) -> Externref`.
             const ret = makeMutClosure(arg0, arg1, wasm_bindgen_3aa58fd213daa1be___convert__closures_____invoke___wasm_bindgen_3aa58fd213daa1be___JsValue__core_37ee0ce0c4cd57d5___result__Result_____wasm_bindgen_3aa58fd213daa1be___JsError___true_);
             return ret;
         },
@@ -2715,22 +2718,22 @@ function __wbg_get_imports() {
             return ret;
         },
         __wbindgen_generic_0000000000000004: function(arg0, arg1) {
-            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [NamedExternref("GPUDevice")], shim_idx: 2859, ret: Result(Unit), inner_ret: Some(Result(Unit)) }, mutable: true }) -> Externref`.
+            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [NamedExternref("GPUDevice")], shim_idx: 2856, ret: Result(Unit), inner_ret: Some(Result(Unit)) }, mutable: true }) -> Externref`.
             const ret = makeMutClosure(arg0, arg1, wasm_bindgen_3aa58fd213daa1be___convert__closures_____invoke___wasm_bindgen_3aa58fd213daa1be___sys__JsNullable_wgpu_68e1d0cc92f2eb18___backend__webgpu__webgpu_sys__gen_GpuAdapter__GpuAdapter___core_37ee0ce0c4cd57d5___result__Result_____wasm_bindgen_3aa58fd213daa1be___JsError___true_);
             return ret;
         },
         __wbindgen_generic_0000000000000005: function(arg0, arg1) {
-            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [NamedExternref("any")], shim_idx: 2859, ret: Result(Unit), inner_ret: Some(Result(Unit)) }, mutable: true }) -> Externref`.
+            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [NamedExternref("any")], shim_idx: 2856, ret: Result(Unit), inner_ret: Some(Result(Unit)) }, mutable: true }) -> Externref`.
             const ret = makeMutClosure(arg0, arg1, wasm_bindgen_3aa58fd213daa1be___convert__closures_____invoke___wasm_bindgen_3aa58fd213daa1be___sys__JsNullable_wgpu_68e1d0cc92f2eb18___backend__webgpu__webgpu_sys__gen_GpuAdapter__GpuAdapter___core_37ee0ce0c4cd57d5___result__Result_____wasm_bindgen_3aa58fd213daa1be___JsError___true__4);
             return ret;
         },
         __wbindgen_generic_0000000000000006: function(arg0, arg1) {
-            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [NamedExternref("undefined")], shim_idx: 2859, ret: Result(Unit), inner_ret: Some(Result(Unit)) }, mutable: true }) -> Externref`.
+            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [NamedExternref("undefined")], shim_idx: 2856, ret: Result(Unit), inner_ret: Some(Result(Unit)) }, mutable: true }) -> Externref`.
             const ret = makeMutClosure(arg0, arg1, wasm_bindgen_3aa58fd213daa1be___convert__closures_____invoke___wasm_bindgen_3aa58fd213daa1be___sys__JsNullable_wgpu_68e1d0cc92f2eb18___backend__webgpu__webgpu_sys__gen_GpuAdapter__GpuAdapter___core_37ee0ce0c4cd57d5___result__Result_____wasm_bindgen_3aa58fd213daa1be___JsError___true__5);
             return ret;
         },
         __wbindgen_generic_0000000000000007: function(arg0, arg1) {
-            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [String, Option(Vector(U8))], shim_idx: 1067, ret: Unit, inner_ret: Some(Unit) }, mutable: true }) -> Externref`.
+            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [String, Option(Vector(U8))], shim_idx: 1054, ret: Unit, inner_ret: Some(Unit) }, mutable: true }) -> Externref`.
             const ret = makeMutClosure(arg0, arg1, wasm_bindgen_3aa58fd213daa1be___convert__closures_____invoke___alloc_42d2b33bd937efdb___string__String__core_37ee0ce0c4cd57d5___option__Option_alloc_42d2b33bd937efdb___vec__Vec_u8________true_);
             return ret;
         },
@@ -2796,11 +2799,11 @@ function __wbg_get_imports() {
     return {
         __proto__: null,
         "./hexamaker_bg.js": import0,
-        "./snippets/hexamaker-ac6279f590ba9c6b/web/bridge.js": import1,
-        "./snippets/hexamaker-ac6279f590ba9c6b/web/bridge.js": import2,
-        "./snippets/hexamaker-ac6279f590ba9c6b/web/bridge.js": import3,
-        "./snippets/hexamaker-ac6279f590ba9c6b/web/bridge.js": import4,
-        "./snippets/hexamaker-ac6279f590ba9c6b/web/bridge.js": import5,
+        "./snippets/hexamaker-589c7bc6a2e3a4a5/web/bridge.js": import1,
+        "./snippets/hexamaker-589c7bc6a2e3a4a5/web/bridge.js": import2,
+        "./snippets/hexamaker-589c7bc6a2e3a4a5/web/bridge.js": import3,
+        "./snippets/hexamaker-589c7bc6a2e3a4a5/web/bridge.js": import4,
+        "./snippets/hexamaker-589c7bc6a2e3a4a5/web/bridge.js": import5,
     };
 }
 
@@ -3019,6 +3022,11 @@ function getArrayF32FromWasm0(ptr, len) {
     return getFloat32ArrayMemory0().subarray(ptr / 4, ptr / 4 + len);
 }
 
+function getArrayF64FromWasm0(ptr, len) {
+    ptr = ptr >>> 0;
+    return getFloat64ArrayMemory0().subarray(ptr / 8, ptr / 8 + len);
+}
+
 function getArrayI16FromWasm0(ptr, len) {
     ptr = ptr >>> 0;
     return getInt16ArrayMemory0().subarray(ptr / 2, ptr / 2 + len);
@@ -3073,6 +3081,14 @@ function getFloat32ArrayMemory0() {
         cachedFloat32ArrayMemory0 = new Float32Array(wasm.memory.buffer);
     }
     return cachedFloat32ArrayMemory0;
+}
+
+let cachedFloat64ArrayMemory0 = null;
+function getFloat64ArrayMemory0() {
+    if (cachedFloat64ArrayMemory0 === null || cachedFloat64ArrayMemory0.byteLength === 0) {
+        cachedFloat64ArrayMemory0 = new Float64Array(wasm.memory.buffer);
+    }
+    return cachedFloat64ArrayMemory0;
 }
 
 let cachedInt16ArrayMemory0 = null;
@@ -3265,6 +3281,7 @@ function __wbg_finalize_init(instance, module) {
     wasmModule = module;
     cachedDataViewMemory0 = null;
     cachedFloat32ArrayMemory0 = null;
+    cachedFloat64ArrayMemory0 = null;
     cachedInt16ArrayMemory0 = null;
     cachedInt32ArrayMemory0 = null;
     cachedInt8ArrayMemory0 = null;
