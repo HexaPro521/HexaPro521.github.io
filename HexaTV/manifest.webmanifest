@@ -1,0 +1,29 @@
+{
+    "name":  "HexaTV",
+    "short_name":  "HexaTV",
+    "description":  "A light player for live television. Bring your own list of channels.",
+    "id":  "./",
+    "start_url":  "./",
+    "scope":  "./",
+    "display":  "standalone",
+    "background_color":  "#1b1b1d",
+    "theme_color":  "#262628",
+    "icons":  [
+                  {
+                      "type":  "image/png",
+                      "sizes":  "192x192",
+                      "src":  "icon-192.png"
+                  },
+                  {
+                      "type":  "image/png",
+                      "sizes":  "512x512",
+                      "src":  "icon-512.png"
+                  },
+                  {
+                      "purpose":  "maskable",
+                      "type":  "image/png",
+                      "sizes":  "512x512",
+                      "src":  "icon-maskable.png"
+                  }
+              ]
+}
