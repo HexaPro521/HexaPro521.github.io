@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="ios.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>HexaMusic</title>
 <meta name="description" content="A multitrack music editor that runs in your browser">
@@ -34,8 +35,6 @@
     note.remove();
   } catch (e) {
     console.error(e);
-    // Some browsers offer WebGPU but cannot use it. Once more with WebGL.
-    if (!location.search.includes('webgl')) location.replace('?webgl');
     text.textContent = `HexaMusic could not start: ${e?.message ?? e}. It needs a current browser with WebAssembly and WebGL.`;
   }
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js');
