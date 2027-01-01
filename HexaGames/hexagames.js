@@ -1,7 +1,7 @@
-import { get_setting, play_tones, set_setting, tilt_want } from './snippets/hexagames-6ba659fc6d23acc6/web/bridge.js';
-import * as import1 from "./snippets/hexagames-6ba659fc6d23acc6/web/bridge.js"
-import * as import2 from "./snippets/hexagames-6ba659fc6d23acc6/web/bridge.js"
-import * as import3 from "./snippets/hexagames-6ba659fc6d23acc6/web/bridge.js"
+import { get_setting, play_tones, set_setting, tilt_want } from './snippets/hexagames-75f2a26504ae7d50/web/bridge.js';
+import * as import1 from "./snippets/hexagames-75f2a26504ae7d50/web/bridge.js"
+import * as import2 from "./snippets/hexagames-75f2a26504ae7d50/web/bridge.js"
+import * as import3 from "./snippets/hexagames-75f2a26504ae7d50/web/bridge.js"
 
 function __wbg_get_imports() {
     const import0 = {
@@ -603,7 +603,7 @@ function __wbg_get_imports() {
             const ret = Reflect.get(arg0, arg1);
             return ret;
         }, arguments); },
-        __wbg_get_setting_c7ed73c0ccfba80e: function(arg0, arg1, arg2) {
+        __wbg_get_setting_584765526191334e: function(arg0, arg1, arg2) {
             const ret = get_setting(getStringFromWasm0(arg1, arg2));
             var ptr1 = isLikeNone(ret) ? 0 : passStringToWasm0(ret, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
             var len1 = WASM_VECTOR_LEN;
@@ -633,10 +633,10 @@ function __wbg_get_imports() {
             const ret = arg0.height;
             return ret;
         },
-        __wbg_hexagamesFailed_69eee99c9bc99f2c: function(arg0, arg1) {
+        __wbg_hexagamesFailed_25c102e9ce6ff972: function(arg0, arg1) {
             hexagamesFailed(getStringFromWasm0(arg0, arg1));
         },
-        __wbg_hexagamesReady_999d5fe71e40348d: function() {
+        __wbg_hexagamesReady_b7555092cb457a1b: function() {
             hexagamesReady();
         },
         __wbg_hidden_35627356eb501d82: function(arg0) {
@@ -1016,7 +1016,7 @@ function __wbg_get_imports() {
         __wbg_pixelStorei_4e683538ee5a404b: function(arg0, arg1, arg2) {
             arg0.pixelStorei(arg1 >>> 0, arg2);
         },
-        __wbg_play_tones_2e9fd66ea73b6a00: function(arg0, arg1) {
+        __wbg_play_tones_6a8f66cb3519c367: function(arg0, arg1) {
             play_tones(getArrayF64FromWasm0(arg0, arg1));
         },
         __wbg_port_286bbc9edd8d1032: function() { return handleError(function (arg0, arg1) {
@@ -1153,7 +1153,7 @@ function __wbg_get_imports() {
         __wbg_set_rate_fc5761ac6c64ce76: function(arg0, arg1) {
             arg0.rate = arg1;
         },
-        __wbg_set_setting_347ec016fff09c03: function(arg0, arg1, arg2, arg3) {
+        __wbg_set_setting_db817798a133d7fd: function(arg0, arg1, arg2, arg3) {
             set_setting(getStringFromWasm0(arg0, arg1), getStringFromWasm0(arg2, arg3));
         },
         __wbg_set_tabIndex_253cef2e94efdd0d: function(arg0, arg1) {
@@ -1271,7 +1271,7 @@ function __wbg_get_imports() {
             const ret = arg0.then(arg1);
             return ret;
         },
-        __wbg_tilt_want_3650c37fb8282daa: function(arg0) {
+        __wbg_tilt_want_5d19e776c42f5ecd: function(arg0) {
             tilt_want(arg0 !== 0);
         },
         __wbg_top_30d1c216e846c066: function(arg0) {
@@ -1358,7 +1358,7 @@ function __wbg_get_imports() {
             return ret;
         },
         __wbindgen_generic_0000000000000001: function(arg0, arg1) {
-            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [Externref], shim_idx: 924, ret: Result(Unit), inner_ret: Some(Result(Unit)) }, mutable: true }) -> Externref`.
+            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [Externref], shim_idx: 927, ret: Result(Unit), inner_ret: Some(Result(Unit)) }, mutable: true }) -> Externref`.
             const ret = makeMutClosure(arg0, arg1, wasm_bindgen_45be00281c0026e1___convert__closures_____invoke___wasm_bindgen_45be00281c0026e1___JsValue__core_37ee0ce0c4cd57d5___result__Result_____wasm_bindgen_45be00281c0026e1___JsError___true_);
             return ret;
         },
@@ -1434,9 +1434,9 @@ function __wbg_get_imports() {
     return {
         __proto__: null,
         "./hexagames_bg.js": import0,
-        "./snippets/hexagames-6ba659fc6d23acc6/web/bridge.js": import1,
-        "./snippets/hexagames-6ba659fc6d23acc6/web/bridge.js": import2,
-        "./snippets/hexagames-6ba659fc6d23acc6/web/bridge.js": import3,
+        "./snippets/hexagames-75f2a26504ae7d50/web/bridge.js": import1,
+        "./snippets/hexagames-75f2a26504ae7d50/web/bridge.js": import2,
+        "./snippets/hexagames-75f2a26504ae7d50/web/bridge.js": import3,
     };
 }
 
