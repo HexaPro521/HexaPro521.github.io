@@ -1,6 +1,6 @@
 // Lets the app start without the internet: it prefers the network, so that updates arrive at once,
 // and falls back to the last copy.
-const CACHE = "hexaslides", FILES = ["./","hexaslides.js","hexaslides_bg.wasm","icon-192.png","icon-512.png","icon-maskable.png","icon.png","manifest.webmanifest","Phosphor-LICENSE.txt","pwa.js","snippets/hexaslides-56fdc6f49a9ffaf7/packaging/web/glue.js"];
+const CACHE = "hexaslides", FILES = ["ios.js", "./","hexaslides.js","hexaslides_bg.wasm","icon-192.png","icon-512.png","icon-maskable.png","icon.png","manifest.webmanifest","Phosphor-LICENSE.txt","pwa.js","snippets/hexaslides-6928e3ceb99c8675/packaging/web/glue.js"];
 self.addEventListener("install", (e) => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES))); });
 self.addEventListener("activate", (e) => e.waitUntil(clients.claim()));
 self.addEventListener("fetch", (e) => {
