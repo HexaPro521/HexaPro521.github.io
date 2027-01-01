@@ -1,5 +1,5 @@
-import { get_setting, play_tones, set_setting } from './snippets/hexagames-dc99d47f3beda9bc/web/bridge.js';
-import * as import1 from "./snippets/hexagames-dc99d47f3beda9bc/web/bridge.js"
+import { get_setting, play_tones, set_setting } from './snippets/hexagames-7042616f45714ad9/web/bridge.js';
+import * as import1 from "./snippets/hexagames-7042616f45714ad9/web/bridge.js"
 
 function __wbg_get_imports() {
     const import0 = {
@@ -601,7 +601,7 @@ function __wbg_get_imports() {
             const ret = Reflect.get(arg0, arg1);
             return ret;
         }, arguments); },
-        __wbg_get_setting_8ed4367095f1ba95: function(arg0, arg1, arg2) {
+        __wbg_get_setting_ea7aa70c1f6e52d4: function(arg0, arg1, arg2) {
             const ret = get_setting(getStringFromWasm0(arg1, arg2));
             var ptr1 = isLikeNone(ret) ? 0 : passStringToWasm0(ret, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
             var len1 = WASM_VECTOR_LEN;
@@ -631,10 +631,10 @@ function __wbg_get_imports() {
             const ret = arg0.height;
             return ret;
         },
-        __wbg_hexagamesFailed_ddd4dab51d2ebc79: function(arg0, arg1) {
+        __wbg_hexagamesFailed_7e627ff531d6b115: function(arg0, arg1) {
             hexagamesFailed(getStringFromWasm0(arg0, arg1));
         },
-        __wbg_hexagamesReady_13f45bebf4a75aa0: function() {
+        __wbg_hexagamesReady_2048a0d4e1df3c09: function() {
             hexagamesReady();
         },
         __wbg_hidden_35627356eb501d82: function(arg0) {
@@ -1014,7 +1014,7 @@ function __wbg_get_imports() {
         __wbg_pixelStorei_4e683538ee5a404b: function(arg0, arg1, arg2) {
             arg0.pixelStorei(arg1 >>> 0, arg2);
         },
-        __wbg_play_tones_b3c64458ab18905f: function(arg0, arg1) {
+        __wbg_play_tones_0fa355bb3eb172cd: function(arg0, arg1) {
             play_tones(getArrayF64FromWasm0(arg0, arg1));
         },
         __wbg_port_286bbc9edd8d1032: function() { return handleError(function (arg0, arg1) {
@@ -1151,7 +1151,7 @@ function __wbg_get_imports() {
         __wbg_set_rate_fc5761ac6c64ce76: function(arg0, arg1) {
             arg0.rate = arg1;
         },
-        __wbg_set_setting_32f9ca5084a7d9f7: function(arg0, arg1, arg2, arg3) {
+        __wbg_set_setting_897cc88c230653c8: function(arg0, arg1, arg2, arg3) {
             set_setting(getStringFromWasm0(arg0, arg1), getStringFromWasm0(arg2, arg3));
         },
         __wbg_set_tabIndex_253cef2e94efdd0d: function(arg0, arg1) {
@@ -1429,7 +1429,7 @@ function __wbg_get_imports() {
     return {
         __proto__: null,
         "./hexagames_bg.js": import0,
-        "./snippets/hexagames-dc99d47f3beda9bc/web/bridge.js": import1,
+        "./snippets/hexagames-7042616f45714ad9/web/bridge.js": import1,
     };
 }
 
