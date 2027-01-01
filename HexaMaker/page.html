@@ -297,6 +297,11 @@ function Machine(app, kept, host) {
     return p && 440 * 2 ** (({ C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }[p[1].toUpperCase()] + ({ "#": 1, b: -1 }[p[2]] ?? 0) + p[3] * 12 - 57) / 12);
   }
   const two = (n) => String(n).padStart(2, "0");
+  // A date as date() gives it, in milliseconds.
+  function day(v) {
+    const t = text(v), d = /^\d{4}-\d\d-\d\d$/.test(t) && t >= "0001" ? new Date(t + "T00:00:00Z") : NaN;
+    return +d && d.toISOString().slice(0, 10) === t || +d === 0 ? +d : fail(`“${short(t)}” is not a date such as 2026-12-31.`);
+  }
   const DO = {
     go(v) {
       const n = app.screens.findIndex((s) => s.name === text(v));
@@ -382,6 +387,12 @@ function Machine(app, kept, host) {
     clock: () => Date.now() / 1000,
     date() { const d = new Date(); return `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}` },
     time() { const d = new Date(); return `${two(d.getHours())}:${two(d.getMinutes())}` },
+    add_days(v, n) {
+      const by = clamp(Math.floor(number(n)), -1e7, 1e7), d = new Date(day(v) + by * 864e5), y = d.getUTCFullYear();
+      return y < 1 || y > 9999 ? fail("This date is too far away.") : d.toISOString().slice(0, 10);
+    },
+    days_between: (a, b) => { const y = day(b); return (y - day(a)) / 864e5 },
+    weekday_of: (v) => new Date(day(v)).getUTCDay() || 7,
   };
 
   // `code` is what happens, `where` says it in words. `tick` is the screen of repeated code.
