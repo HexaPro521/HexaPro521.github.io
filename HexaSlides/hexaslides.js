@@ -1,7 +1,7 @@
-import { clipboard, download, forget, fullscreen, hold, keep, left, load_text, pick, ready, save_text, title, unsaved } from './snippets/hexaslides-6928e3ceb99c8675/packaging/web/glue.js';
-import * as import1 from "./snippets/hexaslides-6928e3ceb99c8675/packaging/web/glue.js"
-import * as import2 from "./snippets/hexaslides-6928e3ceb99c8675/packaging/web/glue.js"
-import * as import3 from "./snippets/hexaslides-6928e3ceb99c8675/packaging/web/glue.js"
+import { clipboard, download, forget, fullscreen, hold, keep, left, load_text, pick, ready, save_text, title, unsaved } from './snippets/hexaslides-6c48a54f6ff11a1e/packaging/web/glue.js';
+import * as import1 from "./snippets/hexaslides-6c48a54f6ff11a1e/packaging/web/glue.js"
+import * as import2 from "./snippets/hexaslides-6c48a54f6ff11a1e/packaging/web/glue.js"
+import * as import3 from "./snippets/hexaslides-6c48a54f6ff11a1e/packaging/web/glue.js"
 
 function __wbg_get_imports() {
     const import0 = {
@@ -262,7 +262,7 @@ function __wbg_get_imports() {
             const ret = arg0.clipboard;
             return ret;
         },
-        __wbg_clipboard_e252ea410eb660aa: function() { return handleError(function () {
+        __wbg_clipboard_335d3087b35eac3d: function() { return handleError(function () {
             const ret = clipboard();
             return ret;
         }, arguments); },
@@ -499,7 +499,7 @@ function __wbg_get_imports() {
             const ret = arg0.document;
             return isLikeNone(ret) ? 0 : addToExternrefTable0(ret);
         },
-        __wbg_download_8f886e17fbc77419: function(arg0, arg1, arg2, arg3) {
+        __wbg_download_ebef5b91eaf0c707: function(arg0, arg1, arg2, arg3) {
             download(getStringFromWasm0(arg0, arg1), getArrayU8FromWasm0(arg2, arg3));
         },
         __wbg_drawElements_c70e0887282fa70e: function(arg0, arg1, arg2, arg3, arg4) {
@@ -590,14 +590,14 @@ function __wbg_get_imports() {
             const ret = arg0.force;
             return ret;
         },
-        __wbg_forget_8f746e65e4056d2a: function(arg0, arg1) {
+        __wbg_forget_c962ac54e9d68f59: function(arg0, arg1) {
             forget(getStringFromWasm0(arg0, arg1));
         },
         __wbg_from_eac91875c8a5ffa4: function(arg0) {
             const ret = Array.from(arg0);
             return ret;
         },
-        __wbg_fullscreen_37c4d63084aa4fbc: function(arg0) {
+        __wbg_fullscreen_73292f0fe0e73da0: function(arg0) {
             fullscreen(arg0 !== 0);
         },
         __wbg_generateMipmap_41bc066b35a6cd3d: function(arg0, arg1) {
@@ -825,7 +825,7 @@ function __wbg_get_imports() {
             const ret = arg0.hidden;
             return ret;
         },
-        __wbg_hold_0d90fe15042cacaf: function(arg0, arg1) {
+        __wbg_hold_c28c4133bcc660a3: function(arg0, arg1) {
             hold(getStringFromWasm0(arg0, arg1));
         },
         __wbg_host_0832e2670dc79e53: function() { return handleError(function (arg0, arg1) {
@@ -1042,7 +1042,7 @@ function __wbg_get_imports() {
             const ret = arg0.items;
             return ret;
         },
-        __wbg_keep_55a2c9a00443878e: function(arg0, arg1, arg2, arg3) {
+        __wbg_keep_c4cf98f6ac0a8f66: function(arg0, arg1, arg2, arg3) {
             keep(getStringFromWasm0(arg0, arg1), getArrayU8FromWasm0(arg2, arg3));
         },
         __wbg_keyCode_8de649c9821071f4: function(arg0) {
@@ -1063,14 +1063,14 @@ function __wbg_get_imports() {
             getDataViewMemory0().setInt32((arg0 >>> 0) + 4 * 1, len1, true);
             getDataViewMemory0().setInt32((arg0 >>> 0) + 4 * 0, ptr1, true);
         },
+        __wbg_left_3d41b83a632c2ffd: function() { return handleError(function () {
+            const ret = left();
+            return ret;
+        }, arguments); },
         __wbg_left_9df47701ff317a35: function(arg0) {
             const ret = arg0.left;
             return ret;
         },
-        __wbg_left_a67c037fa57e569e: function() { return handleError(function () {
-            const ret = left();
-            return ret;
-        }, arguments); },
         __wbg_length_186163212ffe79c3: function(arg0) {
             const ret = arg0.length;
             return ret;
@@ -1104,7 +1104,7 @@ function __wbg_get_imports() {
         __wbg_linkProgram_dee7cda98bacb12f: function(arg0, arg1) {
             arg0.linkProgram(arg1);
         },
-        __wbg_load_text_19d797a6e79da136: function(arg0, arg1, arg2) {
+        __wbg_load_text_23a6166120c4648a: function(arg0, arg1, arg2) {
             const ret = load_text(getStringFromWasm0(arg1, arg2));
             var ptr1 = isLikeNone(ret) ? 0 : passStringToWasm0(ret, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
             var len1 = WASM_VECTOR_LEN;
@@ -1407,7 +1407,7 @@ function __wbg_get_imports() {
             const ret = arg0.performance;
             return ret;
         },
-        __wbg_pick_bd5d72ccc5f8d8a3: function() { return handleError(function (arg0, arg1) {
+        __wbg_pick_f2de694103becfa7: function() { return handleError(function (arg0, arg1) {
             const ret = pick(getStringFromWasm0(arg0, arg1));
             return ret;
         }, arguments); },
@@ -1469,7 +1469,7 @@ function __wbg_get_imports() {
         __wbg_readPixels_56a96c4d106afcbc: function() { return handleError(function (arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7) {
             arg0.readPixels(arg1, arg2, arg3, arg4, arg5 >>> 0, arg6 >>> 0, arg7);
         }, arguments); },
-        __wbg_ready_6ae2064e83b9304c: function(arg0, arg1) {
+        __wbg_ready_e075a9c253518be8: function(arg0, arg1) {
             ready(getStringFromWasm0(arg0, arg1));
         },
         __wbg_rect_ab5601e64afdbc33: function(arg0, arg1, arg2, arg3, arg4) {
@@ -1524,7 +1524,7 @@ function __wbg_get_imports() {
         __wbg_save_1375b4c2f3596b8b: function(arg0) {
             arg0.save();
         },
-        __wbg_save_text_af80908aea13dfeb: function(arg0, arg1, arg2, arg3) {
+        __wbg_save_text_6ce0a77b211f143f: function(arg0, arg1, arg2, arg3) {
             save_text(getStringFromWasm0(arg0, arg1), getStringFromWasm0(arg2, arg3));
         },
         __wbg_scale_57e5c903fb153a90: function() { return handleError(function (arg0, arg1, arg2) {
@@ -2322,7 +2322,7 @@ function __wbg_get_imports() {
             const ret = arg0.then(arg1);
             return ret;
         },
-        __wbg_title_abf5bf7b74812f67: function(arg0, arg1) {
+        __wbg_title_07d717615fb777c5: function(arg0, arg1) {
             title(getStringFromWasm0(arg0, arg1));
         },
         __wbg_top_2d45cda4e060d8bf: function(arg0) {
@@ -2361,7 +2361,7 @@ function __wbg_get_imports() {
         __wbg_unmap_073211b910c6a369: function(arg0) {
             arg0.unmap();
         },
-        __wbg_unsaved_3dcc39a711e91d2c: function(arg0) {
+        __wbg_unsaved_dfaac55a97005eef: function(arg0) {
             unsaved(arg0 !== 0);
         },
         __wbg_usage_81303cd46280f8aa: function(arg0) {
@@ -2492,9 +2492,9 @@ function __wbg_get_imports() {
     return {
         __proto__: null,
         "./hexaslides_bg.js": import0,
-        "./snippets/hexaslides-6928e3ceb99c8675/packaging/web/glue.js": import1,
-        "./snippets/hexaslides-6928e3ceb99c8675/packaging/web/glue.js": import2,
-        "./snippets/hexaslides-6928e3ceb99c8675/packaging/web/glue.js": import3,
+        "./snippets/hexaslides-6c48a54f6ff11a1e/packaging/web/glue.js": import1,
+        "./snippets/hexaslides-6c48a54f6ff11a1e/packaging/web/glue.js": import2,
+        "./snippets/hexaslides-6c48a54f6ff11a1e/packaging/web/glue.js": import3,
     };
 }
 
