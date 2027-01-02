@@ -1,6 +1,6 @@
-import { can_back, download, get_setting, pick_file, set_setting } from './snippets/hexatools-50af7f37e7e710fb/web/bridge.js';
-import * as import1 from "./snippets/hexatools-50af7f37e7e710fb/web/bridge.js"
-import * as import2 from "./snippets/hexatools-50af7f37e7e710fb/web/bridge.js"
+import { can_back, download, get_setting, pick_file, set_setting } from './snippets/hexatools-0875bcf0254cf082/web/bridge.js';
+import * as import1 from "./snippets/hexatools-0875bcf0254cf082/web/bridge.js"
+import * as import2 from "./snippets/hexatools-0875bcf0254cf082/web/bridge.js"
 
 function __wbg_get_imports() {
     const import0 = {
@@ -163,7 +163,7 @@ function __wbg_get_imports() {
             const ret = arg0.button;
             return ret;
         },
-        __wbg_can_back_41925775618e9973: function(arg0) {
+        __wbg_can_back_142605dde38b4c2f: function(arg0) {
             can_back(arg0 !== 0);
         },
         __wbg_cancelAnimationFrame_cc8af6e3d491c809: function() { return handleError(function (arg0, arg1) {
@@ -384,7 +384,7 @@ function __wbg_get_imports() {
             const ret = arg0.document;
             return isLikeNone(ret) ? 0 : addToExternrefTable0(ret);
         },
-        __wbg_download_4aed1ce45b16fb47: function(arg0, arg1, arg2, arg3) {
+        __wbg_download_57d94680076064b1: function(arg0, arg1, arg2, arg3) {
             download(getStringFromWasm0(arg0, arg1), getArrayU8FromWasm0(arg2, arg3));
         },
         __wbg_drawElements_3d9c731423642bae: function(arg0, arg1, arg2, arg3, arg4) {
@@ -611,7 +611,7 @@ function __wbg_get_imports() {
             const ret = Reflect.get(arg0, arg1);
             return ret;
         }, arguments); },
-        __wbg_get_setting_ad092599b2e12723: function(arg0, arg1, arg2) {
+        __wbg_get_setting_3e4caa67fbac6be4: function(arg0, arg1, arg2) {
             const ret = get_setting(getStringFromWasm0(arg1, arg2));
             var ptr1 = isLikeNone(ret) ? 0 : passStringToWasm0(ret, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
             var len1 = WASM_VECTOR_LEN;
@@ -641,10 +641,10 @@ function __wbg_get_imports() {
             const ret = arg0.height;
             return ret;
         },
-        __wbg_hexatoolsFailed_fc1b6c872dbc4756: function(arg0, arg1) {
+        __wbg_hexatoolsFailed_5843cb3f03f6eb5c: function(arg0, arg1) {
             hexatoolsFailed(getStringFromWasm0(arg0, arg1));
         },
-        __wbg_hexatoolsReady_485446b09f43ddd9: function() {
+        __wbg_hexatoolsReady_1d23920358687215: function() {
             hexatoolsReady();
         },
         __wbg_hidden_35627356eb501d82: function(arg0) {
@@ -1018,7 +1018,7 @@ function __wbg_get_imports() {
             const ret = arg0.performance;
             return isLikeNone(ret) ? 0 : addToExternrefTable0(ret);
         },
-        __wbg_pick_file_efc0e87bd46b91c1: function(arg0, arg1, arg2) {
+        __wbg_pick_file_b86b2dbf899ba376: function(arg0, arg1, arg2) {
             pick_file(getStringFromWasm0(arg0, arg1), arg2);
         },
         __wbg_pixelStorei_3be5b49dd2f6b227: function(arg0, arg1, arg2) {
@@ -1157,7 +1157,7 @@ function __wbg_get_imports() {
         __wbg_set_rate_fc5761ac6c64ce76: function(arg0, arg1) {
             arg0.rate = arg1;
         },
-        __wbg_set_setting_4ec7139def2ad270: function(arg0, arg1, arg2, arg3) {
+        __wbg_set_setting_35e8c0c005298bc5: function(arg0, arg1, arg2, arg3) {
             set_setting(getStringFromWasm0(arg0, arg1), getStringFromWasm0(arg2, arg3));
         },
         __wbg_set_tabIndex_253cef2e94efdd0d: function(arg0, arg1) {
@@ -1359,7 +1359,7 @@ function __wbg_get_imports() {
             return ret;
         },
         __wbindgen_generic_0000000000000001: function(arg0, arg1) {
-            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [Externref], shim_idx: 2029, ret: Result(Unit), inner_ret: Some(Result(Unit)) }, mutable: true }) -> Externref`.
+            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [Externref], shim_idx: 2039, ret: Result(Unit), inner_ret: Some(Result(Unit)) }, mutable: true }) -> Externref`.
             const ret = makeMutClosure(arg0, arg1, wasm_bindgen_e5d19ed5c84db37e___convert__closures_____invoke___wasm_bindgen_e5d19ed5c84db37e___JsValue__core_37ee0ce0c4cd57d5___result__Result_____wasm_bindgen_e5d19ed5c84db37e___JsError___true_);
             return ret;
         },
@@ -1374,12 +1374,12 @@ function __wbg_get_imports() {
             return ret;
         },
         __wbindgen_generic_0000000000000004: function(arg0, arg1) {
-            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [String, Vector(U8)], shim_idx: 1009, ret: Unit, inner_ret: Some(Unit) }, mutable: true }) -> Externref`.
+            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [String, Vector(U8)], shim_idx: 1472, ret: Unit, inner_ret: Some(Unit) }, mutable: true }) -> Externref`.
             const ret = makeMutClosure(arg0, arg1, wasm_bindgen_e5d19ed5c84db37e___convert__closures_____invoke___alloc_42d2b33bd937efdb___string__String__alloc_42d2b33bd937efdb___vec__Vec_u8_______true_);
             return ret;
         },
         __wbindgen_generic_0000000000000005: function(arg0, arg1) {
-            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [U32, F64], shim_idx: 1518, ret: Vector(F32), inner_ret: Some(Vector(F32)) }, mutable: false }) -> Externref`.
+            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [U32, F64], shim_idx: 1669, ret: Vector(F32), inner_ret: Some(Vector(F32)) }, mutable: false }) -> Externref`.
             const ret = makeClosure(arg0, arg1, wasm_bindgen_e5d19ed5c84db37e___convert__closures_____invoke___u32__f64__alloc_42d2b33bd937efdb___vec__Vec_f32___true_);
             return ret;
         },
@@ -1445,8 +1445,8 @@ function __wbg_get_imports() {
     return {
         __proto__: null,
         "./hexatools_bg.js": import0,
-        "./snippets/hexatools-50af7f37e7e710fb/web/bridge.js": import1,
-        "./snippets/hexatools-50af7f37e7e710fb/web/bridge.js": import2,
+        "./snippets/hexatools-0875bcf0254cf082/web/bridge.js": import1,
+        "./snippets/hexatools-0875bcf0254cf082/web/bridge.js": import2,
     };
 }
 
