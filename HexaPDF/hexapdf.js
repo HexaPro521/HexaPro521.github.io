@@ -1,9 +1,9 @@
-import { discard_work, download, get_setting, pick_file, set_setting, set_state } from './snippets/hexapdf-25251f44336f252f/web/bridge.js';
-import * as import1 from "./snippets/hexapdf-25251f44336f252f/web/bridge.js"
-import * as import2 from "./snippets/hexapdf-25251f44336f252f/web/bridge.js"
-import * as import3 from "./snippets/hexapdf-25251f44336f252f/web/bridge.js"
-import * as import4 from "./snippets/hexapdf-25251f44336f252f/web/bridge.js"
-import * as import5 from "./snippets/hexapdf-25251f44336f252f/web/bridge.js"
+import { discard_work, download, get_setting, pick_file, set_setting, set_state } from './snippets/hexapdf-31562041b027e134/web/bridge.js';
+import * as import1 from "./snippets/hexapdf-31562041b027e134/web/bridge.js"
+import * as import2 from "./snippets/hexapdf-31562041b027e134/web/bridge.js"
+import * as import3 from "./snippets/hexapdf-31562041b027e134/web/bridge.js"
+import * as import4 from "./snippets/hexapdf-31562041b027e134/web/bridge.js"
+import * as import5 from "./snippets/hexapdf-31562041b027e134/web/bridge.js"
 
 function __wbg_get_imports() {
     const import0 = {
@@ -377,7 +377,7 @@ function __wbg_get_imports() {
         __wbg_disable_cb3792586052c86d: function(arg0, arg1) {
             arg0.disable(arg1 >>> 0);
         },
-        __wbg_discard_work_e5f76c6463e4f005: function(arg0, arg1) {
+        __wbg_discard_work_48153cdad4e020a6: function(arg0, arg1) {
             discard_work(getStringFromWasm0(arg0, arg1));
         },
         __wbg_disconnect_7a5647126e53476a: function(arg0) {
@@ -387,7 +387,7 @@ function __wbg_get_imports() {
             const ret = arg0.document;
             return isLikeNone(ret) ? 0 : addToExternrefTable0(ret);
         },
-        __wbg_download_c79c88dcf166f326: function(arg0, arg1, arg2, arg3) {
+        __wbg_download_a3d96cd45ced4af9: function(arg0, arg1, arg2, arg3) {
             download(getStringFromWasm0(arg0, arg1), getArrayU8FromWasm0(arg2, arg3));
         },
         __wbg_drawElements_3d9c731423642bae: function(arg0, arg1, arg2, arg3, arg4) {
@@ -610,7 +610,7 @@ function __wbg_get_imports() {
             const ret = Reflect.get(arg0, arg1);
             return ret;
         }, arguments); },
-        __wbg_get_setting_cd031eacdad848a1: function(arg0, arg1, arg2) {
+        __wbg_get_setting_7281b66c6c6f7d26: function(arg0, arg1, arg2) {
             const ret = get_setting(getStringFromWasm0(arg1, arg2));
             var ptr1 = isLikeNone(ret) ? 0 : passStringToWasm0(ret, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
             var len1 = WASM_VECTOR_LEN;
@@ -640,10 +640,10 @@ function __wbg_get_imports() {
             const ret = arg0.height;
             return ret;
         },
-        __wbg_hexapdfFailed_a74e653326cac527: function(arg0, arg1) {
+        __wbg_hexapdfFailed_d7f5094ebf44f0fe: function(arg0, arg1) {
             hexapdfFailed(getStringFromWasm0(arg0, arg1));
         },
-        __wbg_hexapdfReady_84a426b01ea248c9: function() {
+        __wbg_hexapdfReady_c2d12621ec4efdf5: function() {
             hexapdfReady();
         },
         __wbg_hidden_35627356eb501d82: function(arg0) {
@@ -1005,7 +1005,7 @@ function __wbg_get_imports() {
             const ret = arg0.performance;
             return isLikeNone(ret) ? 0 : addToExternrefTable0(ret);
         },
-        __wbg_pick_file_82355eaefcb474c6: function(arg0, arg1, arg2, arg3) {
+        __wbg_pick_file_ddd8d53492614a1d: function(arg0, arg1, arg2, arg3) {
             pick_file(getStringFromWasm0(arg0, arg1), arg2 !== 0, arg3);
         },
         __wbg_pixelStorei_3be5b49dd2f6b227: function(arg0, arg1, arg2) {
@@ -1144,10 +1144,10 @@ function __wbg_get_imports() {
         __wbg_set_rate_fc5761ac6c64ce76: function(arg0, arg1) {
             arg0.rate = arg1;
         },
-        __wbg_set_setting_fbba34e6d00fee55: function(arg0, arg1, arg2, arg3) {
+        __wbg_set_setting_2377976e88c777ad: function(arg0, arg1, arg2, arg3) {
             set_setting(getStringFromWasm0(arg0, arg1), getStringFromWasm0(arg2, arg3));
         },
-        __wbg_set_state_88bf57ac1507c2fd: function(arg0, arg1, arg2) {
+        __wbg_set_state_aad33696cb5435ec: function(arg0, arg1, arg2) {
             set_state(getStringFromWasm0(arg0, arg1), arg2 !== 0);
         },
         __wbg_set_tabIndex_253cef2e94efdd0d: function(arg0, arg1) {
@@ -1356,27 +1356,27 @@ function __wbg_get_imports() {
             return ret;
         },
         __wbindgen_generic_0000000000000001: function(arg0, arg1) {
-            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [Externref], shim_idx: 1466, ret: Result(Unit), inner_ret: Some(Result(Unit)) }, mutable: true }) -> Externref`.
+            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [Externref], shim_idx: 1700, ret: Result(Unit), inner_ret: Some(Result(Unit)) }, mutable: true }) -> Externref`.
             const ret = makeMutClosure(arg0, arg1, wasm_bindgen_8dbbe46aa3e74ab0___convert__closures_____invoke___wasm_bindgen_8dbbe46aa3e74ab0___JsValue__core_37ee0ce0c4cd57d5___result__Result_____wasm_bindgen_8dbbe46aa3e74ab0___JsError___true_);
             return ret;
         },
         __wbindgen_generic_0000000000000002: function(arg0, arg1) {
-            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [NamedExternref("Array<any>")], shim_idx: 139, ret: Unit, inner_ret: Some(Unit) }, mutable: true }) -> Externref`.
+            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [NamedExternref("Array<any>")], shim_idx: 172, ret: Unit, inner_ret: Some(Unit) }, mutable: true }) -> Externref`.
             const ret = makeMutClosure(arg0, arg1, wasm_bindgen_8dbbe46aa3e74ab0___convert__closures_____invoke___js_sys_53eb94d3e5539a11___Array______true_);
             return ret;
         },
         __wbindgen_generic_0000000000000003: function(arg0, arg1) {
-            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [NamedExternref("Event")], shim_idx: 139, ret: Unit, inner_ret: Some(Unit) }, mutable: true }) -> Externref`.
+            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [NamedExternref("Event")], shim_idx: 172, ret: Unit, inner_ret: Some(Unit) }, mutable: true }) -> Externref`.
             const ret = makeMutClosure(arg0, arg1, wasm_bindgen_8dbbe46aa3e74ab0___convert__closures_____invoke___js_sys_53eb94d3e5539a11___Array______true__2);
             return ret;
         },
         __wbindgen_generic_0000000000000004: function(arg0, arg1) {
-            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [String, Option(Vector(U8))], shim_idx: 1001, ret: Unit, inner_ret: Some(Unit) }, mutable: true }) -> Externref`.
+            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [String, Option(Vector(U8))], shim_idx: 955, ret: Unit, inner_ret: Some(Unit) }, mutable: true }) -> Externref`.
             const ret = makeMutClosure(arg0, arg1, wasm_bindgen_8dbbe46aa3e74ab0___convert__closures_____invoke___alloc_42d2b33bd937efdb___string__String__core_37ee0ce0c4cd57d5___option__Option_alloc_42d2b33bd937efdb___vec__Vec_u8________true_);
             return ret;
         },
         __wbindgen_generic_0000000000000005: function(arg0, arg1) {
-            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [], shim_idx: 137, ret: Result(Unit), inner_ret: Some(Result(Unit)) }, mutable: true }) -> Externref`.
+            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [], shim_idx: 175, ret: Result(Unit), inner_ret: Some(Result(Unit)) }, mutable: true }) -> Externref`.
             const ret = makeMutClosure(arg0, arg1, wasm_bindgen_8dbbe46aa3e74ab0___convert__closures_____invoke___core_37ee0ce0c4cd57d5___result__Result_____wasm_bindgen_8dbbe46aa3e74ab0___JsValue___true_);
             return ret;
         },
@@ -1432,11 +1432,11 @@ function __wbg_get_imports() {
     return {
         __proto__: null,
         "./hexapdf_bg.js": import0,
-        "./snippets/hexapdf-25251f44336f252f/web/bridge.js": import1,
-        "./snippets/hexapdf-25251f44336f252f/web/bridge.js": import2,
-        "./snippets/hexapdf-25251f44336f252f/web/bridge.js": import3,
-        "./snippets/hexapdf-25251f44336f252f/web/bridge.js": import4,
-        "./snippets/hexapdf-25251f44336f252f/web/bridge.js": import5,
+        "./snippets/hexapdf-31562041b027e134/web/bridge.js": import1,
+        "./snippets/hexapdf-31562041b027e134/web/bridge.js": import2,
+        "./snippets/hexapdf-31562041b027e134/web/bridge.js": import3,
+        "./snippets/hexapdf-31562041b027e134/web/bridge.js": import4,
+        "./snippets/hexapdf-31562041b027e134/web/bridge.js": import5,
     };
 }
 
