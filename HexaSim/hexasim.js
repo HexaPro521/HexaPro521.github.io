@@ -1,9 +1,9 @@
-import { discard_work, download, get_setting, pick_file, play_tones, set_setting, set_state } from './snippets/hexasim-7e2485572b9a5be9/web/bridge.js';
-import * as import1 from "./snippets/hexasim-7e2485572b9a5be9/web/bridge.js"
-import * as import2 from "./snippets/hexasim-7e2485572b9a5be9/web/bridge.js"
-import * as import3 from "./snippets/hexasim-7e2485572b9a5be9/web/bridge.js"
-import * as import4 from "./snippets/hexasim-7e2485572b9a5be9/web/bridge.js"
-import * as import5 from "./snippets/hexasim-7e2485572b9a5be9/web/bridge.js"
+import { discard_work, download, get_setting, pick_file, play_tones, set_setting, set_state } from './snippets/hexasim-19f674b3de1e74a8/web/bridge.js';
+import * as import1 from "./snippets/hexasim-19f674b3de1e74a8/web/bridge.js"
+import * as import2 from "./snippets/hexasim-19f674b3de1e74a8/web/bridge.js"
+import * as import3 from "./snippets/hexasim-19f674b3de1e74a8/web/bridge.js"
+import * as import4 from "./snippets/hexasim-19f674b3de1e74a8/web/bridge.js"
+import * as import5 from "./snippets/hexasim-19f674b3de1e74a8/web/bridge.js"
 
 function __wbg_get_imports() {
     const import0 = {
@@ -377,7 +377,7 @@ function __wbg_get_imports() {
         __wbg_disable_cb3792586052c86d: function(arg0, arg1) {
             arg0.disable(arg1 >>> 0);
         },
-        __wbg_discard_work_f0cd7765597489c7: function(arg0, arg1) {
+        __wbg_discard_work_f0b8572ae6e8f993: function(arg0, arg1) {
             discard_work(getStringFromWasm0(arg0, arg1));
         },
         __wbg_disconnect_7a5647126e53476a: function(arg0) {
@@ -387,7 +387,7 @@ function __wbg_get_imports() {
             const ret = arg0.document;
             return isLikeNone(ret) ? 0 : addToExternrefTable0(ret);
         },
-        __wbg_download_6a7fdf049dfd66e0: function(arg0, arg1, arg2, arg3) {
+        __wbg_download_dee6bc568dbb9292: function(arg0, arg1, arg2, arg3) {
             download(getStringFromWasm0(arg0, arg1), getArrayU8FromWasm0(arg2, arg3));
         },
         __wbg_drawElements_3d9c731423642bae: function(arg0, arg1, arg2, arg3, arg4) {
@@ -607,7 +607,7 @@ function __wbg_get_imports() {
             const ret = Reflect.get(arg0, arg1);
             return ret;
         }, arguments); },
-        __wbg_get_setting_c7727b650242e713: function(arg0, arg1, arg2) {
+        __wbg_get_setting_3ef184ab1c9dba20: function(arg0, arg1, arg2) {
             const ret = get_setting(getStringFromWasm0(arg1, arg2));
             var ptr1 = isLikeNone(ret) ? 0 : passStringToWasm0(ret, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
             var len1 = WASM_VECTOR_LEN;
@@ -637,10 +637,10 @@ function __wbg_get_imports() {
             const ret = arg0.height;
             return ret;
         },
-        __wbg_hexasimFailed_470ad28a7cd3a535: function(arg0, arg1) {
+        __wbg_hexasimFailed_3a00480d5e4ea350: function(arg0, arg1) {
             hexasimFailed(getStringFromWasm0(arg0, arg1));
         },
-        __wbg_hexasimReady_6dbe5c2f1d1e7733: function() {
+        __wbg_hexasimReady_c6f88f1edc51abf3: function() {
             hexasimReady();
         },
         __wbg_hidden_35627356eb501d82: function(arg0) {
@@ -1006,7 +1006,7 @@ function __wbg_get_imports() {
             const ret = arg0.performance;
             return isLikeNone(ret) ? 0 : addToExternrefTable0(ret);
         },
-        __wbg_pick_file_90ef52091287b582: function(arg0, arg1, arg2) {
+        __wbg_pick_file_015b1cdf665ac3e4: function(arg0, arg1, arg2) {
             pick_file(getStringFromWasm0(arg0, arg1), arg2);
         },
         __wbg_pixelStorei_3be5b49dd2f6b227: function(arg0, arg1, arg2) {
@@ -1015,7 +1015,7 @@ function __wbg_get_imports() {
         __wbg_pixelStorei_4e683538ee5a404b: function(arg0, arg1, arg2) {
             arg0.pixelStorei(arg1 >>> 0, arg2);
         },
-        __wbg_play_tones_710d5701bb738622: function(arg0, arg1) {
+        __wbg_play_tones_76ca784534b30799: function(arg0, arg1) {
             play_tones(getArrayF64FromWasm0(arg0, arg1));
         },
         __wbg_port_286bbc9edd8d1032: function() { return handleError(function (arg0, arg1) {
@@ -1148,10 +1148,10 @@ function __wbg_get_imports() {
         __wbg_set_rate_fc5761ac6c64ce76: function(arg0, arg1) {
             arg0.rate = arg1;
         },
-        __wbg_set_setting_5c1d261d5977d9a0: function(arg0, arg1, arg2, arg3) {
+        __wbg_set_setting_8e6ad3f6feb8fa4d: function(arg0, arg1, arg2, arg3) {
             set_setting(getStringFromWasm0(arg0, arg1), getStringFromWasm0(arg2, arg3));
         },
-        __wbg_set_state_d852f1c9e9c8d818: function(arg0, arg1, arg2) {
+        __wbg_set_state_56c5c6fd76c09ff9: function(arg0, arg1, arg2) {
             set_state(getStringFromWasm0(arg0, arg1), arg2 !== 0);
         },
         __wbg_set_tabIndex_253cef2e94efdd0d: function(arg0, arg1) {
@@ -1375,7 +1375,7 @@ function __wbg_get_imports() {
             return ret;
         },
         __wbindgen_generic_0000000000000004: function(arg0, arg1) {
-            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [String, Option(Vector(U8))], shim_idx: 1102, ret: Unit, inner_ret: Some(Unit) }, mutable: true }) -> Externref`.
+            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [String, Option(Vector(U8))], shim_idx: 1140, ret: Unit, inner_ret: Some(Unit) }, mutable: true }) -> Externref`.
             const ret = makeMutClosure(arg0, arg1, wasm_bindgen_45be00281c0026e1___convert__closures_____invoke___alloc_42d2b33bd937efdb___string__String__core_37ee0ce0c4cd57d5___option__Option_alloc_42d2b33bd937efdb___vec__Vec_u8________true_);
             return ret;
         },
@@ -1436,11 +1436,11 @@ function __wbg_get_imports() {
     return {
         __proto__: null,
         "./hexasim_bg.js": import0,
-        "./snippets/hexasim-7e2485572b9a5be9/web/bridge.js": import1,
-        "./snippets/hexasim-7e2485572b9a5be9/web/bridge.js": import2,
-        "./snippets/hexasim-7e2485572b9a5be9/web/bridge.js": import3,
-        "./snippets/hexasim-7e2485572b9a5be9/web/bridge.js": import4,
-        "./snippets/hexasim-7e2485572b9a5be9/web/bridge.js": import5,
+        "./snippets/hexasim-19f674b3de1e74a8/web/bridge.js": import1,
+        "./snippets/hexasim-19f674b3de1e74a8/web/bridge.js": import2,
+        "./snippets/hexasim-19f674b3de1e74a8/web/bridge.js": import3,
+        "./snippets/hexasim-19f674b3de1e74a8/web/bridge.js": import4,
+        "./snippets/hexasim-19f674b3de1e74a8/web/bridge.js": import5,
     };
 }
 
