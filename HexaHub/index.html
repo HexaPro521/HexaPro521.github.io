@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="ios.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<title>HexaHub</title>
+<meta name="description" content="Starts the Hexa apps, and opens files with them.">
+<!-- The website of HexaHub, and what it shows on Android. There shell.js, from Shared\android, knows which apps are installed. -->
+<style>
+  :root { color-scheme: dark }
+  body { margin: 0; background: #1b1b1d; color: #e4e4e7; font: 15px/1.4 system-ui, sans-serif; user-select: none; -webkit-tap-highlight-color: transparent }
+  header { position: sticky; top: 0; padding: 14px 18px; font-size: 20px; font-weight: 600; background: linear-gradient(90deg, #D4D4D8, #3F3F46) top / 100% 3px no-repeat #262628 }
+  main { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; padding: 16px }
+  button { display: grid; justify-items: start; align-content: start; gap: 2px; padding: 16px; border: 0; border-radius: 10px; color: inherit; font: inherit; text-align: left;
+    background: linear-gradient(90deg, var(--a), var(--b)) top / 100% 3px no-repeat #262628 }
+  button:active, button:focus-visible { background-color: #3a3a3e; outline: none }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 16px 16px 0 }
+  .bar button, dialog button { display: block; padding: 9px 14px; border-radius: 8px; background: #3a3a3e }
+  .bar button:hover, .bar button:focus-visible, dialog button:hover, dialog button:focus-visible { background: #4b4b50 }
+  .bar button.on { background: #55555c }
+  .bar button.main { color: #fff; background: linear-gradient(90deg, #84848a, #52525b) }
+  .bar i { flex: 1 }
+  h2 { margin: 4px 18px 8px; font-size: 16px }
+  #files { padding: 0 10px 8px }
+  #files div { display: flex; align-items: center }
+  #files button { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1; padding: 9px 8px; background: none }
+  #files button:hover, #files button:focus-visible { background: #2f2f33 }
+  #files button.x { flex: none; padding: 9px 14px; color: #a1a1aa }
+  #files svg, #files img { width: 24px; height: 24px; margin: 0; flex: none }
+  #files b { font-weight: 400; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+  #files span { margin-left: auto; white-space: nowrap }
+  dialog { max-width: 380px; border: 1px solid #3a3a3e; border-radius: 12px; color: inherit; background: #262628 }
+  dialog::backdrop { background: #0008 }
+  dialog p { padding: 0 0 14px; font-size: 14px }
+  dialog .row { display: flex; flex-wrap: wrap; gap: 8px }
+  a { color: inherit }
+  [hidden] { display: none !important }
+  body.over { outline: 3px solid #a1a1aa; outline-offset: -3px }
+  svg, img { width: 44px; height: 44px; margin-bottom: 8px }
+  span { color: #a1a1aa; font-size: 13px }
+  p { margin: 0; padding: 0 18px 24px; color: #a1a1aa; font-size: 13px }
+</style>
+<!-- phone -->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-maskable.png">
+<meta name="theme-color" content="#262628">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<script src="pwa.js" defer></script>
+<!-- /phone -->
+</head>
+<body>
+<header>HexaHub</header>
+<div class="bar" id="bar" hidden>
+  <button class="main" id="open">Open a file…</button><i></i>
+  <span>Start apps</span>
+  <button id="web">in the browser</button><button id="local">on this computer</button>
+</div>
+<main id="app"></main>
+<section id="recent" hidden><h2>Recent files</h2><div id="files"></div>
+<p>Only this browser remembers them. They are never sent anywhere. <a href="#" id="forget">Forget all</a></p></section>
+<input type="file" id="pick" hidden>
+<dialog id="say"><p id="words"></p><div class="row" id="answers"></div></dialog>
+<p id="phone">Apps marked "in the browser" are not installed here. Install them from their Android files, or use them online.</p>
+<p id="hint" hidden>You can also drop a file on this page.</p>
+<script>
+  const apps = [
+    ["Mail", "E-mail and calendar", "#B6C2FF", "#0F766E"], ["Write", "Letters and reports", "#F2D3B3", "#7A3E1D"],
+    ["Notes", "Notes in Markdown", "#FAC02E", "#B45309"], ["Grid", "Spreadsheets", "#9BDB2F", "#15803D"],
+    ["Forms", "Forms and quizzes", "#FFB4A2", "#B4234A"], ["PDF", "Edit PDF files", "#F4E9EA", "#B3123A"], ["Slides", "Presentations", "#FDA04B", "#C81E1E"],
+    ["Types", "Text and code", "#8F9BFF", "#3B2FC0"], ["Tools", "Many small tools", "#FFD08A", "#334155"], ["Maker", "Make your own apps", "#86EFAC", "#3730A3"],
+    ["Photo", "Edit pictures", "#4CCBF8", "#0369A1"], ["Video", "Edit videos", "#D09BFF", "#6B21A8"], ["Music", "Make music", "#F98BC5", "#BE185D"],
+    ["CAD", "3D models", "#B4D2F2", "#35506E"], ["Sim", "Play with physics", "#F5E663", "#0E8A5F"], ["View", "Look at any file", "#35D9C2", "#0F5F6E"],
+    ["TV", "Live television", "#FF8A7A", "#1E2A78"], ["Games", "Chess, cards and more", "#67E8F9", "#C026D3"], ["Play", "Games with friends", "#FFC977", "#7C2BD9"],
+  ];
+  const droid = globalThis.Droid, $ = (id) => document.getElementById(id);
+  let count = 0;
+  const icon = (name) => {
+    // The start page next to this one has the real signs.
+    if (!droid) return `<img src="../icons/Hexa${name}.png" alt="">`;
+    const [, , a, b] = apps.find((x) => x[0] === name), id = `g${++count}`;
+    return `<svg viewBox="-1 -1 2 2"><defs><linearGradient id="${id}" x2="1" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><path d="M0-.98.85-.49V.49L0 .98-.85.49V-.49Z" fill="url(#${id})"/><text y=".3" text-anchor="middle" font-size=".85" font-weight="600" fill="#fff">${name[0]}</text></svg>`;
+  };
+  const site = (name) => `../Hexa${name}/`;
+  let local = false;
+  try { local = !droid && localStorage.getItem("hexahub.local") === "1"; } catch { /* Private windows may forbid it. */ }
+  function start(name) {
+    if (droid) { if (!droid.start("app.hexa" + name.toLowerCase())) location.href = `https://hexapro521.github.io/Hexa${name}/`; return; }
+    if (!local) return void (location.href = site(name));
+    // The HexaHub program on this computer takes this link. Without it, nothing happens, and the page stays.
+    let left = false;
+    const gone = () => { left = true; };
+    addEventListener("blur", gone, { once: true });
+    location.href = `hexahub://open/Hexa${name}`;
+    setTimeout(() => {
+      removeEventListener("blur", gone);
+      if (!left) ask(`Did Hexa${name} not start? This needs the HexaHub program on a Windows or Linux computer. Start it there once, and this page can use it.`, [["Get HexaHub", () => { location.href = "../#HexaHub"; }], [`Open Hexa${name} in the browser`, () => { location.href = site(name); }], ["Close", () => {}]]);
+    }, 2500);
+  }
+  function ask(words, answers) {
+    $("words").textContent = words;
+    $("answers").replaceChildren(...answers.map(([t, f]) => { const b = document.createElement("button"); b.textContent = t; b.onclick = () => { $("say").close(); f(); }; return b; }));
+    if (!$("say").open) $("say").showModal();
+  }
+  const here = (n) => globalThis.Droid?.has("app.hexa" + n.toLowerCase()) ?? false;
+  function draw() {
+    document.getElementById("app").replaceChildren(...apps.map(([name, what, a, b]) => {
+      const e = document.createElement("button"), on = here(name) || !droid;
+      e.style.cssText = `--a:${a};--b:${b}`;
+      e.innerHTML = `${icon(name)}<strong>Hexa${name}</strong><span>${what}${on ? "" : ", in the browser"}</span>`;
+      e.onclick = () => start(name);
+      return e;
+    }));
+  }
+  // ---------- files, only on the website ----------
+  // Endings and the web apps that open them, the best one first. The list for the program is in src/find.rs.
+  const kinds = [
+    ["hexacad stl obj 3mf ply off", "CAD"], ["hexaforms", "Forms"], ["hexagrid xlsx xlsm xls xlsb ods tsv", "Grid"], ["csv", "Grid Types"], ["hexamaker", "Maker"],
+    ["hexamusic mid midi", "Music"], ["hexanotes enex", "Notes"], ["hexaphoto psd tga qoi hdr", "Photo"], ["hexasim", "Sim"], ["hexaslides pptx ppsx potx pptm odp", "Slides"],
+    ["hexavideo hexv", "Video"], ["hexawrite docx docm odt rtf epub", "Write"], ["pdf", "PDF View"], ["md markdown", "Notes Types Write"], ["txt", "Types Write Notes"],
+    ["html htm", "Types Write Notes"], ["json", "Types Grid"], ["rs py js ts c h cpp java kt cs go css xml yml yaml toml ini sh ps1 bat sql log", "Types"],
+    ["png jpg jpeg webp bmp gif tif tiff ico", "View Photo PDF"], ["svg", "View Photo CAD Types"], ["mp4 mkv mov webm avi m4v", "View Video"],
+    ["wav mp3 flac ogg m4a aac", "View Music Video"], ["hexa", "Grid Music Photo Slides"], ["ics vcf eml", "Mail"],
+  ];
+  const fits = (name) => { const e = name.split(".").pop().toLowerCase(), k = kinds.find((k) => k[0].split(" ").includes(e)); return k ? k[1].split(" ") : ["View"]; };
+  const MOST = 12, LARGEST = 60e6;
+  const base = new Promise((ok, no) => {
+    if (droid || !globalThis.indexedDB) return no(new Error("This browser cannot keep files."));
+    const r = indexedDB.open("hexahub", 1);
+    r.onupgradeneeded = () => r.result.createObjectStore("files");
+    r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error);
+  });
+  base.catch(() => {});
+  const use = async (way, f) => { const t = (await base).transaction("files", way), r = f(t.objectStore("files")); return new Promise((ok, no) => { t.oncomplete = () => ok(r.result); t.onerror = t.onabort = () => no(t.error); }); };
+  const list = async () => (await use("readonly", (s) => s.get("list"))) ?? [];
+  // What is kept is the way to the file, where browsers have that, and otherwise a copy.
+  async function open(file, handle, app) {
+    const all = fits(file.name);
+    if (!app && all.length > 1) return ask(`Open ${file.name} with`, all.map((n) => [`Hexa${n}`, () => send(file, handle, n)]));
+    return send(file, handle, app ?? all[0]);
+  }
+  async function send(file, handle, app) {
+    try {
+      let old = await list();
+      const same = await Promise.all(old.map(async (o) => (o.handle && handle ? o.handle.isSameEntry(handle) : o.name === file.name)));
+      old = old.filter((_, i) => !same[i]);
+      const keep = handle ? { handle } : file.size <= LARGEST ? { file } : null;
+      if (keep) old.unshift({ name: file.name, app, when: Date.now(), ...keep });
+      await use("readwrite", (s) => { s.put(old.slice(0, MOST), "list"); return s.put(file, "next"); });
+      location.href = site(app) + "#hub";
+    } catch (e) {
+      ask(`The file could not be handed over: ${e.message ?? e}`, [[`Open Hexa${app} without it`, () => { location.href = site(app); }], ["Close", () => {}]]);
+    }
+  }
+  const ago = (t) => { const d = Math.floor((Date.now() - t) / 864e5); return d < 1 ? "today" : d < 2 ? "yesterday" : `${d} days ago`; };
+  async function recent() {
+    const all = await list();
+    $("recent").hidden = !all.length;
+    $("files").replaceChildren(...all.map((f) => {
+      const row = document.createElement("div"), go = document.createElement("button"), x = document.createElement("button"), name = document.createElement("b"), when = document.createElement("span");
+      if (apps.some((a) => a[0] === f.app)) go.innerHTML = icon(f.app);
+      name.textContent = f.name; when.textContent = ago(f.when); go.append(name, when);
+      go.onclick = async () => {
+        try {
+          if (f.handle && (await f.handle.requestPermission({ mode: "read" })) !== "granted") return;
+          await send(f.handle ? await f.handle.getFile() : f.file, f.handle, f.app);
+        } catch { ask(`${f.name} is no longer there.`, [["OK", () => {}]]); }
+      };
+      x.className = "x"; x.textContent = "✕"; x.ariaLabel = `Forget ${f.name}`;
+      x.onclick = async () => { const now = await list(); await use("readwrite", (s) => s.put(now.filter((o) => o.name !== f.name || o.when !== f.when), "list")); recent(); };
+      row.append(go, x);
+      return row;
+    }));
+  }
+  if (!droid) {
+    $("bar").hidden = $("hint").hidden = false; $("phone").hidden = true;
+    const where = (l) => { local = l; $("web").className = l ? "" : "on"; $("local").className = l ? "on" : ""; try { localStorage.setItem("hexahub.local", l ? "1" : "0"); } catch { /* Then it is only for now. */ } };
+    where(local);
+    $("web").onclick = () => where(false); $("local").onclick = () => where(true);
+    $("open").onclick = async () => {
+      if (!globalThis.showOpenFilePicker) return $("pick").click();
+      let h;
+      try { [h] = await showOpenFilePicker(); } catch { return; }
+      open(await h.getFile(), h);
+    };
+    $("pick").onchange = () => { const f = $("pick").files[0]; $("pick").value = ""; if (f) open(f); };
+    $("forget").onclick = async (e) => { e.preventDefault(); await use("readwrite", (s) => s.delete("list")); recent(); };
+    addEventListener("dragover", (e) => { e.preventDefault(); document.body.className = "over"; });
+    addEventListener("dragleave", (e) => { if (!e.relatedTarget) document.body.className = ""; });
+    addEventListener("drop", async (e) => {
+      e.preventDefault(); document.body.className = "";
+      const f = e.dataTransfer.files[0], way = e.dataTransfer.items[0]?.getAsFileSystemHandle?.();
+      const h = await way?.catch(() => null);
+      if (f) open(f, h?.kind === "file" ? h : undefined);
+    });
+    // Also when the page comes back from the memory of the browser.
+    addEventListener("pageshow", () => recent().catch(() => {}));
+  }
+  draw();
+  // Something may have been installed meanwhile.
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) draw(); });
+</script>
+</body>
+</html>
